@@ -11,140 +11,161 @@
 ## Docs
 
 - [Infrastructure, engineered for builders.](https://ibee.ai/docs.md)
-- [Sign Up](https://ibee.ai/docs/getting-started/account-setup/sign-up.md): Create your IBEE Solutions account — register with your email, verify it, set a password, and log in to the portal.
-- [Create an Organization](https://ibee.ai/docs/getting-started/account-setup/create-an-organization.md): Create an IBEE Solutions organization to manage resources, billing, and team members. Learn about country restrictions, geo-detection, currency assignment, tax invoices, and GST verification for Indian businesses.
-- [Restricted Countries](https://ibee.ai/docs/getting-started/account-setup/restricted-countries.md): IBEE Solutions does not offer services in certain countries due to U.S. export-control and trade-sanction regulations. Review the full list of restricted countries and the 26 countries where IBEE Solutions operates.
-- [Verify Your Identity](https://ibee.ai/docs/getting-started/account-setup/verify-your-identity.md): Complete identity verification (KYC) to unlock all IBEE Solutions services. Indian users verify with Aadhaar via Digilocker. International users verify with a government-issued ID and selfie.
-- [Account Security](https://ibee.ai/docs/getting-started/account-setup/account-security.md): Protect your IBEE Solutions login — turn on two-factor authentication with an authenticator app, change your password, review your login history, and reset a forgotten password.
-- [Add Billing](https://ibee.ai/docs/getting-started/account-setup/add-billing.md): Set up billing for your IBEE Solutions organization — purchase prepaid credits (online payment in India, card in other countries), redeem promo codes, save a card, upload TDS certificates, and apply for Invoice Billing.
-- [Dashboard & Navigation](https://ibee.ai/docs/getting-started/overview/dashboard-navigation.md): Navigate the IBEE Solutions portal — select an organization, browse workspaces, switch between them, and access resources, billing, and settings from the sidebar.
-- [Regions & Locations](https://ibee.ai/docs/getting-started/overview/regions-and-locations.md): Where IBEE Solutions runs — data center locations, region codes, and availability for compute, storage, and networking resources.
-- [First resource](https://ibee.ai/docs/getting-started/overview/first-resource.md): Launch your first IBEE Solutions resource — a Cloud VM — in under 5 minutes.
-- [Bare Metal Servers](https://ibee.ai/docs/infrastructure/bare-metal.md): Dedicated physical servers on IBEE Solutions with full hardware access — browse the Dell hardware catalog in the portal and talk to sales to order.
-- [Provision a server](https://ibee.ai/docs/infrastructure/bare-metal/provision-a-server.md): Order a bare metal server on IBEE Solutions — review the hardware catalog in the portal, then talk to sales to configure, price, and provision it.
-- [GPU VMs](https://ibee.ai/docs/infrastructure/gpu-vms.md): GPU-backed virtual machines on IBEE Solutions for AI inference, training, rendering, and other accelerated workloads — deployed and managed like Cloud VMs, with per-GPU metrics.
-- [Create a GPU VM in the portal](https://ibee.ai/docs/infrastructure/gpu-vms/create-a-gpu-vm.md): Deploy a GPU-enabled virtual machine on IBEE Solutions for AI, ML, rendering, and compute-intensive workloads.
-- [Cloud VMs](https://ibee.ai/docs/infrastructure/cloud-vms.md): Launch and manage virtual machines on IBEE Solutions — flexible compute for web apps, APIs, backends, databases, and dev environments.
-- [Create a VM](https://ibee.ai/docs/infrastructure/cloud-vms/create-a-vm.md): Deploy one or more Cloud VMs on IBEE Solutions — choose a location, plan, operating system, SSH keys, network, billing term, and hostname, then click Deploy.
-- [Launch your first VM](https://ibee.ai/docs/infrastructure/cloud-vms/launch-your-first-vm.md): A 5-minute quickstart for deploying your first IBEE Solutions VM from the portal or the ibee CLI.
-- [Instance types](https://ibee.ai/docs/infrastructure/cloud-vms/instance-types.md): Choose the right Cloud VM instance type based on CPU, memory, disk, and workload profile.
-- [OS images](https://ibee.ai/docs/infrastructure/cloud-vms/os-images.md): Pick an operating system template for your Cloud VM, or boot from an ISO, snapshot, or backup — and find the credentials to sign in.
-- [Custom images](https://ibee.ai/docs/infrastructure/cloud-vms/custom-images.md): Boot a Cloud VM from your own ISO, a snapshot, or a backup recovery point.
-- [Resize a VM](https://ibee.ai/docs/infrastructure/cloud-vms/resize-a-vm.md): Move a Cloud VM to a different plan — upgrade CPU, RAM, and disk, or downgrade CPU and RAM — without rebuilding.
-- [Power actions](https://ibee.ai/docs/infrastructure/cloud-vms/power-actions.md): Start, stop, reboot, and delete IBEE Solutions VMs safely, and what to use while browser console access is unavailable.
-- [Networking for VMs](https://ibee.ai/docs/infrastructure/cloud-vms/networking-for-vms.md): How public IPs, VPCs, NAT, Reserved IPs, firewall groups, and bandwidth work for IBEE Solutions VMs.
-- [Attach volumes](https://ibee.ai/docs/infrastructure/cloud-vms/attach-volumes.md): Add Block Storage volumes to a Cloud VM and mount them inside the guest.
-- [Monitoring](https://ibee.ai/docs/infrastructure/cloud-vms/monitoring.md): Track CPU, memory, disk, and network metrics for your Cloud VM, and find its recent operations in Activity logs.
-- [Object Storage](https://ibee.ai/docs/infrastructure/object-storage.md): IBEE Object Storage is a scalable, S3-compatible storage service for files, media, backups, and application assets. Works with any S3-compatible SDK or tool.
-- [Core Concepts](https://ibee.ai/docs/infrastructure/object-storage/core-concepts.md): Core building blocks of IBEE Object Storage — buckets, objects, regions, endpoints, and access.
-- [Upload Your First Object](https://ibee.ai/docs/infrastructure/object-storage/upload-your-first-object.md): Create your first bucket, generate API credentials, and upload an object — using the IBEE Solutions portal and an S3-compatible client.
-- [Buckets](https://ibee.ai/docs/infrastructure/object-storage/buckets.md): Containers for objects in IBEE Object Storage. Create buckets, configure settings, and manage their lifecycle.
+- [Sign Up](https://ibee.ai/docs/getting-started/account-setup/sign-up.md): Create your IBEE Solutions login — enter your email, open the verification link within 24 hours, set a 12–20 character password, and log in. Free, no card needed.
+- [Create an Organization](https://ibee.ai/docs/getting-started/account-setup/create-an-organization.md): Create an IBEE Solutions organization — the account that holds your resources, wallet, invoices and team. Fields, country and currency rules, GST and tax ID checks, limits, and fixes for common errors.
+- [Restricted Countries](https://ibee.ai/docs/getting-started/account-setup/restricted-countries.md): IBEE Solutions serves 26 countries and does not offer services in 46 countries and territories under U.S. export-control and sanctions rules. Check your country, see what the portal does, and what to do if yours isn't listed.
+- [Verify Your Identity](https://ibee.ai/docs/getting-started/account-setup/verify-your-identity.md): Complete IBEE's one-time identity check (KYC) before you create resources or API tokens. In India use Aadhaar (about 2 minutes); elsewhere use a passport, driving licence or national ID card plus a selfie (about 3 minutes).
+- [Account Security](https://ibee.ai/docs/getting-started/account-setup/account-security.md): Protect your IBEE login — turn on two-factor authentication with an authenticator app, save recovery codes, change or reset your password, and review your last 10 logins.
+- [Add Billing](https://ibee.ai/docs/getting-started/account-setup/add-billing.md): Buy prepaid credits for your IBEE organization (UPI, cards, netbanking or NEFT in India; card elsewhere), the minimum and maximum amounts, what happens when your balance runs out, promo codes, TDS certificates and Invoice Billing.
+- [Dashboard & Navigation](https://ibee.ai/docs/getting-started/overview/dashboard-navigation.md): Find your way around the IBEE portal — the Organizations and Workspaces pages, the sidebar at each level, the organization and workspace switcher, the top bar, and the limits on organizations and workspaces.
+- [Regions & Locations](https://ibee.ai/docs/getting-started/overview/regions-and-locations.md): Where IBEE Solutions runs — the data center locations and their codes (VGA Amaravati, HYD Hyderabad, IAD Virginia), which products each location offers, how to pick one in the portal, and how to list locations with the API and CLI.
+- [First resource](https://ibee.ai/docs/getting-started/overview/first-resource.md): Launch your first IBEE resource, a Cloud VM — the checklist before you start, deploy it in the portal, connect over SSH, then delete it. With the same steps in the CLI and fixes for common errors.
+- [Bare Metal Servers](https://ibee.ai/docs/infrastructure/bare-metal.md): What an IBEE bare metal server is, when to choose one over a VM, the Dell hardware catalog and RAID options, locations, how ordering through sales works, and what bare metal doesn't do (snapshots, volumes, portal power controls).
+- [Provision a server](https://ibee.ai/docs/infrastructure/bare-metal/provision-a-server.md): Order an IBEE bare metal server. Review the hardware catalog in the portal, contact sales with a requirements checklist, and confirm the configuration and price.
+- [GPU VMs](https://ibee.ai/docs/infrastructure/gpu-vms.md): What an IBEE GPU VM is, when to use one instead of a Cloud VM, how it's billed (including while stopped), whether NVIDIA drivers are installed, whether you can change the GPU, and how to turn on GPU metrics.
+- [Create a GPU VM](https://ibee.ai/docs/infrastructure/gpu-vms/create-a-gpu-vm.md): Create a GPU VM in the portal or with the ibee CLI, check the GPU with nvidia-smi, install the NVIDIA driver if the image has none, and fix common deploy errors.
+- [Cloud VMs](https://ibee.ai/docs/infrastructure/cloud-vms.md): What an IBEE Cloud VM is, when to use one, how it is billed (including while stopped), the default username, open ports, and where to start.
+- [Create a VM](https://ibee.ai/docs/infrastructure/cloud-vms/create-a-vm.md): Create one or more Cloud VMs in the portal, with the ibee CLI or the Python SDK. Every option on the Deploy page, what to pick, how billing starts, the default username, and how to fix common deploy errors.
+- [Launch your first VM](https://ibee.ai/docs/infrastructure/cloud-vms/launch-your-first-vm.md): Quickstart. Create an Ubuntu Cloud VM, connect to it over SSH, put a web page on it, and delete it again, from the portal or the ibee CLI.
+- [Instance types](https://ibee.ai/docs/infrastructure/cloud-vms/instance-types.md): Every Cloud VM plan with its vCPUs, memory, root disk and included outbound data; how to choose between Standard and Performance; what's billed on top; and how to list plans with the CLI or API.
+- [OS images](https://ibee.ai/docs/infrastructure/cloud-vms/os-images.md): Choose the operating system for a Cloud VM. What IBEE sets up at first boot (user, SSH keys, network, guest agent), the default username for Linux and Windows, and where to find the password.
+- [Custom images](https://ibee.ai/docs/infrastructure/cloud-vms/custom-images.md): Create a Cloud VM from a snapshot or a backup of another VM instead of an IBEE template. Which to use, what gets copied, location limits, and why ISOs and your own disk images aren't available yet.
+- [Resize a VM](https://ibee.ai/docs/infrastructure/cloud-vms/resize-a-vm.md): Move a Cloud VM to a bigger or smaller plan. What happens to the disk (it can grow, never shrink), how long the VM is off, how billing changes, and how to fix resize errors.
+- [Power actions](https://ibee.ai/docs/infrastructure/cloud-vms/power-actions.md): Start, stop, reboot and delete a Cloud VM or GPU VM from the portal, CLI or API. What each action does, how long a stop waits before forcing power-off, why a stopped VM is still billed, and what delete keeps.
+- [Networking for VMs](https://ibee.ai/docs/infrastructure/cloud-vms/networking-for-vms.md): How a Cloud VM connects to the internet and to your other VMs. Public IP, Private + NAT and Private only; which ports the default firewall opens; Reserved IPs, VPCs, bandwidth and how to fix connection problems.
+- [Attach volumes](https://ibee.ai/docs/infrastructure/cloud-vms/attach-volumes.md): Add a Block Storage volume to a Cloud VM as an extra disk, format and mount it on Linux or Windows, keep it mounted after a reboot, and detach it safely.
+- [Monitoring](https://ibee.ai/docs/infrastructure/cloud-vms/monitoring.md): Read a Cloud VM's CPU, memory, disk and network charts on the Monitoring tab. Time ranges and sample intervals, what needs the guest agent, how to get the same data from the API, and what to do when a chart is empty.
+- [Deploy to Kubernetes from GitHub Actions](https://ibee.ai/docs/infrastructure/kubernetes/deploy-from-github-actions.md): Deploy to your IBEE Kubernetes cluster from GitHub Actions with a dedicated service account limited to one namespace. Create the service account, role binding and token, build a CI kubeconfig, store it as a GitHub secret, and run kubectl or Helm in a workflow.
+- [Pull private images in Kubernetes](https://ibee.ai/docs/infrastructure/kubernetes/pull-private-images.md): Let your Kubernetes cluster pull images from a private registry. Create an image pull secret from an IBEE Container Registry pull-only token, attach it to a service account or pod spec, rotate it before the token expires, and fix ImagePullBackOff errors.
+- [Object Storage](https://ibee.ai/docs/infrastructure/object-storage.md): IBEE Object Storage is S3-compatible storage for files, media, backups and website assets. What it is, when to use it instead of block storage, where it runs, and how to start.
+- [Core Concepts](https://ibee.ai/docs/infrastructure/object-storage/core-concepts.md): How IBEE Object Storage works — buckets, objects, keys, folders, locations, the S3 endpoint, credentials and public access — with a glossary of every term.
+- [Upload Your First Object](https://ibee.ai/docs/infrastructure/object-storage/upload-your-first-object.md): A 10-minute quickstart for IBEE Object Storage — create a bucket, upload a file in the portal, create an S3 credential, upload and download with the AWS CLI, then clean up.
+- [Verify a payment method](https://ibee.ai/docs/infrastructure/object-storage/payment-verification.md): Why Object Storage asks organizations billed in India to verify a payment method, how to pay the ₹1 that unlocks it, what the free 25 GB covers before your first top-up, and how to fix every message you can see.
+- [Buckets](https://ibee.ai/docs/infrastructure/object-storage/buckets.md): Create, configure, empty and delete IBEE Object Storage buckets — name rules, location, versioning and Object Lock choices, the settings tabs, and the REST API.
 - [Bucket Policies](https://ibee.ai/docs/infrastructure/object-storage/buckets/bucket-policies.md): Control bucket access in IBEE Object Storage — toggle public access, scope API credential permissions to specific buckets, and use bucket-level access controls.
-- [Lifecycle Management](https://ibee.ai/docs/infrastructure/object-storage/buckets/lifecycle-management.md): Create lifecycle rules in IBEE Object Storage to automatically delete objects after a set number of days or on a date.
-- [CORS](https://ibee.ai/docs/infrastructure/object-storage/buckets/cors.md): Configure CORS rules on an IBEE Object Storage bucket to allow browser applications to access your files. Set allowed origins, HTTP methods, and headers.
-- [Custom Domains](https://ibee.ai/docs/infrastructure/object-storage/buckets/custom-domains.md): Serve IBEE Object Storage bucket content from your own domain by adding a CNAME record and verifying your hostname in the bucket settings.
-- [Event Notifications](https://ibee.ai/docs/infrastructure/object-storage/buckets/event-notifications.md): Configure webhook notifications on an IBEE Object Storage bucket to receive POST requests when objects are uploaded. Filter by prefix or suffix to target specific files.
-- [Objects](https://ibee.ai/docs/infrastructure/object-storage/objects.md): Upload, download, list, and delete objects in IBEE Object Storage buckets — from the portal or any S3-compatible client.
-- [Object Locking](https://ibee.ai/docs/infrastructure/object-storage/objects/object-locking.md): Mark objects as immutable for compliance, ransomware protection, or regulatory holds. Object Lock is a permanent bucket setting in IBEE Object Storage.
-- [Presigned URLs](https://ibee.ai/docs/infrastructure/object-storage/objects/presigned-urls.md): Generate time-limited URLs for uploading or downloading IBEE Object Storage objects without sharing your credentials.
-- [Mount a Bucket as a Filesystem](https://ibee.ai/docs/infrastructure/object-storage/mount-a-bucket-as-a-filesystem.md): Access an IBEE Object Storage bucket as a local directory using s3fs or rclone, so tools that expect POSIX paths can read and write objects.
-- [Metrics](https://ibee.ai/docs/infrastructure/object-storage/metrics.md): Monitor bucket usage, object counts, storage operations, and bandwidth from the IBEE Solutions portal — both at the organization level and per bucket.
-- [API Credentials](https://ibee.ai/docs/infrastructure/object-storage/api-tokens.md): S3 credentials for IBEE Object Storage. Create credentials from the API Tokens page to access buckets via AWS CLI, rclone, and S3-compatible tools.
-- [Hosting Static Sites and SPAs on Object Storage](https://ibee.ai/docs/infrastructure/object-storage/static-site-hosting.md): Complete guide to hosting static websites and single-page applications (React, Vue, Angular) on IBEE Object Storage with CDN, custom domains, and HTTPS.
-- [CDN Integration](https://ibee.ai/docs/infrastructure/object-storage/cdn-integration.md): Front an IBEE Object Storage bucket with the IBEE CDN to cache and deliver content globally with low latency.
-- [Pricing](https://ibee.ai/docs/infrastructure/object-storage/pricing.md): IBEE Object Storage pricing — storage, internet egress, API operation classes, included monthly usage, rate limits, and billing examples.
-- [Limits](https://ibee.ai/docs/infrastructure/object-storage/limits.md): Hard limits for IBEE Object Storage — storage per bucket, object size, upload size, API rate limits, bucket naming rules, and free tier caps. Limits in GiB and TiB are base-2.
-- [Block Storage](https://ibee.ai/docs/infrastructure/block-storage.md): Persistent NVMe volumes you can attach to IBEE Solutions servers — create, attach, mount, detach, and delete block storage volumes.
-- [Create a volume](https://ibee.ai/docs/infrastructure/block-storage/create-a-volume.md): Provision a new NVMe block storage volume on IBEE Solutions — pick storage type, location, size, and a label — then resize or delete it.
-- [Attach and detach a volume](https://ibee.ai/docs/infrastructure/block-storage/attach-and-detach-a-volume.md): Attach a Block Storage volume to an IBEE Solutions server, mount it inside the guest, and safely detach when you're done.
-- [Container Registry](https://ibee.ai/docs/infrastructure/container-registry.md): Store Docker and OCI images in private or public registries, push and pull with registry access tokens, and review vulnerability and SBOM data for every image.
-- [Load Balancers](https://ibee.ai/docs/network-security/load-balancer.md): Distribute traffic across multiple backends with L4 and L7 load balancers on IBEE Solutions — health checks, routing algorithms, and TLS termination.
-- [Create a load balancer](https://ibee.ai/docs/network-security/load-balancer/create-a-load-balancer.md): Create an L4 or L7 load balancer on IBEE Solutions — choose a protocol, add backends, set the routing algorithm, and configure health checks.
-- [Algorithms](https://ibee.ai/docs/network-security/load-balancer/algorithms.md): Choose how an IBEE Solutions load balancer distributes requests — round robin, least request, random, or consistent hash — and when to combine them with weights and sticky sessions.
-- [Health checks](https://ibee.ai/docs/network-security/load-balancer/health-checks.md): Configure active HTTP, HTTPS, or TCP health checks on an IBEE Solutions load balancer so traffic only reaches healthy backends.
-- [SSL and TLS termination](https://ibee.ai/docs/network-security/load-balancer/ssl-and-tls-termination.md): Terminate HTTPS at an IBEE Solutions L7 load balancer with a managed certificate, or pass TLS through untouched on L4 for end-to-end encryption.
-- [Attach VMs](https://ibee.ai/docs/network-security/load-balancer/attach-vms.md): Point an IBEE Solutions load balancer at your Cloud VMs or GPU VMs by adding them as IP or hostname backends.
-- [CDN](https://ibee.ai/docs/network-security/cdn.md): Distribute content globally with IBEE CDN. Cache an Object Storage bucket at edge locations for low-latency delivery, with automatic SSL, custom domains, purging, and traffic metrics.
-- [Firewall as a Service](https://ibee.ai/docs/network-security/firewalls.md): Create reusable firewall groups with inbound rules to control traffic to your Cloud VMs and GPU VMs.
-- [Create firewall rules](https://ibee.ai/docs/network-security/firewalls/create-firewall-rules.md): Add inbound firewall rules to control which traffic reaches your IBEE Solutions VMs.
-- [VPC](https://ibee.ai/docs/network-security/vpc-ip-management.md): Create isolated private networks, subnets, NAT gateways, port forwarding rules, and VM attachments on IBEE Solutions.
-- [Reserved IPs](https://ibee.ai/docs/network-security/vpc-ip-management/reserved-ips.md): Reserve portable public IPv4 addresses and attach them to VMs, NAT gateways, and Virtual IPs.
-- [Virtual IPs](https://ibee.ai/docs/network-security/vpc-ip-management/virtual-ips.md): Reserve a specific private IP inside a VPC subnet for MetalLB and Kubernetes LoadBalancer services, announced by nodes you authorize.
-- [VM backups](https://ibee.ai/docs/tools/backups.md): Protect Cloud VMs with scheduled, automated backups of the root disk and attached volumes.
-- [Enable backups](https://ibee.ai/docs/tools/backups/enable-backups.md): Turn on automated backups for a Cloud VM and choose a daily or weekly schedule.
-- [Restore from backup](https://ibee.ai/docs/tools/backups/restore-from-backup.md): Recover a Cloud VM from an automated backup recovery point — in place, into a new VM, or one disk at a time.
-- [Backup pricing](https://ibee.ai/docs/tools/backups/backup-pricing.md): How automated backup storage is billed, sized, and retained on IBEE Solutions.
-- [VM snapshots](https://ibee.ai/docs/tools/snapshots.md): Capture on-demand recovery points for IBEE Solutions VMs and restore in place or into a new VM.
-- [Create a snapshot](https://ibee.ai/docs/tools/snapshots/create-a-snapshot.md): Capture a manual recovery point of a Cloud VM — root disk plus optional data volumes.
-- [Restore a snapshot](https://ibee.ai/docs/tools/snapshots/restore-a-snapshot.md): Roll back a Cloud VM, create a new VM, or restore a single disk from a snapshot recovery point.
-- [ISOs](https://ibee.ai/docs/tools/isos.md): Add custom ISO images to your IBEE Solutions organization from a remote URL, attach them to VMs, and choose them when deploying.
-- [SSH Keys](https://ibee.ai/docs/tools/ssh-keys.md): Create or import SSH keys in an IBEE Solutions workspace so you can log in to your VMs without a password.
-- [API Tokens](https://ibee.ai/docs/tools/api-tokens.md): Create and manage organization-level API tokens for the IBEE public API, scoped to the entire organization or specific workspaces, and S3 credentials for Object Storage.
-- [Secret Manager](https://ibee.ai/docs/tools/secret-manager.md): Store API keys, passwords, and other sensitive values in IBEE Solutions Secret Manager — versioned secrets grouped in stores, with AppRole and Kubernetes access for your apps.
-- [Email Service](https://ibee.ai/docs/tools/email-service.md): Send transactional email from your own domain over an HTTPS API. Add your domain's email authentication records, register sender addresses, send with an API key, and track delivery with emails, logs, metrics, suppressions, and signed webhooks.
-- [Platform Fundamentals](https://ibee.ai/docs/platform-fundamentals.md): Learn the core concepts that shape how IBEE Solutions resources are organized, secured, and billed.
-- [Organizations and tenancy model](https://ibee.ai/docs/platform-fundamentals/organizations-and-tenancy-model.md): Understand organizations, workspaces, ownership boundaries, and how tenancy works in IBEE Solutions.
-- [Organization Settings](https://ibee.ai/docs/platform-fundamentals/organization-settings.md): View and edit your IBEE Solutions organization's details — name, type, legal name, billing address, and tax information (GST, VAT, or sales tax) — from the Organization Details page.
-- [Team Members & Access Roles](https://ibee.ai/docs/platform-fundamentals/team-members-access-roles.md): Invite team members to your IBEE Solutions organization, assign access roles (Admin, Technical, Collaborator, Billing), and control workspace-level permissions.
-- [Activity logs](https://ibee.ai/docs/platform-fundamentals/activity-logs.md): Review who did what across your IBEE Solutions organization — search, filter by service, workspace, status, and time range, open an event's details, and export the results as CSV.
-- [Billing and usage](https://ibee.ai/docs/platform-fundamentals/billing-and-usage.md): Learn how billing works in IBEE Solutions — prepaid wallet credits or Invoice Billing, the billing summary, usage charts, invoices, billing checks before creation, and plan limits.
-- [Limits & Quotas](https://ibee.ai/docs/platform-fundamentals/limits-and-quotas.md): Compare IBEE Solutions plans, monthly spend thresholds, and resource allowances, see your usage against them, and learn how to request a plan change.
-- [Support](https://ibee.ai/docs/support.md): Get help from IBEE Solutions — open a Technical Support request from the portal Support Center, find organization and billing settings, and track every request in one place.
-- [Contact Support](https://ibee.ai/docs/support/contact-support.md): Get help from IBEE Solutions support — technical requests, billing queries, account issues, abuse reports, and sales inquiries via the portal or email.
-- [Create a Support Request](https://ibee.ai/docs/support/create-a-request.md): Submit a Technical Support request from the IBEE Solutions portal. Pick a product and resource, describe your issue, set priority, attach screenshots, and track the request through resolution.
+- [Lifecycle Management](https://ibee.ai/docs/infrastructure/object-storage/buckets/lifecycle-management.md): Lifecycle rules delete old objects in an IBEE Object Storage bucket automatically — after a number of days or on a date, for the whole bucket or one prefix. Portal steps, API, limits and fixes.
+- [CORS](https://ibee.ai/docs/infrastructure/object-storage/buckets/cors.md): CORS rules let web pages on your domain read from or upload to an IBEE Object Storage bucket from the browser. When you need them, how to add a rule, origin formats, the 5-minute cache, and how to fix CORS errors.
+- [Custom Domains](https://ibee.ai/docs/infrastructure/object-storage/buckets/custom-domains.md): Serve a public IBEE Object Storage bucket from your own hostname, such as assets.example.com, with automatic HTTPS. DNS record, portal steps, statuses, API, billing and fixes.
+- [Event Notifications](https://ibee.ai/docs/infrastructure/object-storage/buckets/event-notifications.md): Event notifications send an HTTP POST to your webhook when a file is uploaded to an IBEE Object Storage bucket. When to use them, portal steps, prefix and suffix filters, the API, limits and fixes.
+- [Objects](https://ibee.ai/docs/infrastructure/object-storage/objects.md): Upload, download, organize and delete files (objects) in IBEE Object Storage — in the portal (up to 300 MB per file) or with the AWS CLI and SDKs (up to 5 GiB per request, larger in parts).
+- [Object Locking](https://ibee.ai/docs/infrastructure/object-storage/objects/object-locking.md): Object Lock makes objects in an IBEE Object Storage bucket impossible to delete or overwrite until a retention date, or while a legal hold is on. Governance vs Compliance, how to turn it on at bucket creation, retention limits and fixes.
+- [Presigned URLs](https://ibee.ai/docs/infrastructure/object-storage/objects/presigned-urls.md): Share one private file, or let someone upload one, with a link that expires — no credentials needed. Create links with the IBEE API or with your own S3 credential, how long they last, and how to fix common errors.
+- [Mount a Bucket as a Filesystem](https://ibee.ai/docs/infrastructure/object-storage/mount-a-bucket-as-a-filesystem.md): Mount an IBEE Object Storage bucket as a folder on Linux or macOS with rclone or s3fs, so tools that expect files and folders can read and write objects. Settings, steps, mount at boot, what doesn't work, and fixes.
+- [Metrics](https://ibee.ai/docs/infrastructure/object-storage/metrics.md): See how much each IBEE Object Storage bucket stores, how much data is downloaded, and how many Class A and Class B requests it serves — in the portal or the API — and what the numbers mean for your bill.
+- [API Credentials](https://ibee.ai/docs/infrastructure/object-storage/api-tokens.md): S3 credentials are the access key and secret key that let tools, apps and SDKs use IBEE Object Storage. Which permission level to pick, how to set up the AWS CLI and rclone, and how to rotate or revoke a credential.
+- [Using the S3 API](https://ibee.ai/docs/infrastructure/object-storage/s3-api.md): Connect the AWS CLI, boto3, the AWS SDK for JavaScript, rclone or any S3 tool to IBEE Object Storage — the endpoint, region auto and path style, which S3 operations work, which return 501, and how to fix common errors.
+- [Hosting Static Sites and SPAs on Object Storage](https://ibee.ai/docs/infrastructure/object-storage/static-site-hosting.md): Host a static website or single-page app (React, Vue, Angular, Svelte, plain HTML) from an IBEE Object Storage bucket behind the IBEE CDN, with HTTPS and your own domain. Build, upload, cache headers, SPA routing, redeploys and fixes.
+- [CDN Integration](https://ibee.ai/docs/infrastructure/object-storage/cdn-integration.md): Put the IBEE CDN in front of an Object Storage bucket so files are cached close to your users, with HTTPS and an optional custom domain. When to use it, steps, cache policies (1 hour to 1 year), and fixes.
+- [Pricing](https://ibee.ai/docs/infrastructure/object-storage/pricing.md): What IBEE Object Storage bills for — stored GB, downloads (egress), and Class A and Class B requests — the published rates, the free allowance, which operations are in each class, and worked examples.
+- [Limits](https://ibee.ai/docs/infrastructure/object-storage/limits.md): Every limit and default in IBEE Object Storage as a number — object and part sizes, key length, bucket names, portal uploads, presigned links, rate limiting, credentials, Object Lock and lifecycle values.
+- [Block Storage](https://ibee.ai/docs/infrastructure/block-storage.md): IBEE Block Storage volumes are extra NVMe disks you attach to a Cloud VM or GPU VM. When to use them, sizes (10–2,000 GB), billing while detached, performance, and the create → attach → mount workflow.
+- [Create a volume](https://ibee.ai/docs/infrastructure/block-storage/create-a-volume.md): Create an IBEE Block Storage volume — choose the site, size (10–2,000 GB) and name, see the price, then resize it (grow only) or delete it. Portal steps and the public API.
+- [Attach and detach a volume](https://ibee.ai/docs/infrastructure/block-storage/attach-and-detach-a-volume.md): Attach an IBEE Block Storage volume to a Cloud VM or GPU VM, format and mount it on Linux or Windows, keep it mounted after reboots, then unmount and detach it safely.
+- [Container Registry](https://ibee.ai/docs/infrastructure/container-registry.md): IBEE Container Registry stores Docker images for your workspace. Create a registry, log in with an access token, push and pull images, check vulnerability scans, and clean up — with name rules, storage plans and errors.
+- [Load Balancers](https://ibee.ai/docs/network-security/load-balancer.md): Give several VMs one public IP address. Learn what an IBEE regional load balancer does, the difference between Application (Layer 7) and Network (Layer 4), how nodes and locations work, what it costs per node-hour, and what to check when traffic doesn't arrive.
+- [Create a load balancer](https://ibee.ai/docs/network-security/load-balancer/create-a-load-balancer.md): Create an Application (Layer 7) or Network (Layer 4) load balancer in the portal or with the API, wait for its operation, find its public IP address, check that traffic flows, change it with the current version, and delete it. Includes form defaults, timing and the exact error messages.
+- [Algorithms](https://ibee.ai/docs/network-security/load-balancer/algorithms.md): How an IBEE load balancer picks a target for each request or connection — least request (the default) or round robin — where to set it in the portal and the API, and how to check the split.
+- [Health checks](https://ibee.ai/docs/network-security/load-balancer/health-checks.md): How an IBEE load balancer decides a target is healthy. "Port is open" (TCP) and "HTTP response" checks, the API fields and their defaults (10-second interval, 3-second timeout, unhealthy after 1 HTTP or 3 TCP failures), how long a failing VM takes to drop out, and how to fix failing checks.
+- [SSL and TLS termination](https://ibee.ai/docs/network-security/load-balancer/ssl-and-tls-termination.md): What an IBEE load balancer supports for HTTPS today. HTTPS listeners need a TLS certificate, which you can't add yet, so serve HTTPS with TLS passthrough on a Network load balancer and keep the certificate on your VMs. Covers setup, DNS, checks and errors.
+- [Attach VMs](https://ibee.ai/docs/network-security/load-balancer/attach-vms.md): Put your VMs behind an IBEE load balancer as targets. Which VMs work, when private addresses work, which firewall port to open, how to add or remove VMs later in the portal or with the API, and what target_not_usable means.
+- [CDN](https://ibee.ai/docs/network-security/cdn.md): Serve files from a public Object Storage bucket through IBEE CDN. What is cached and for how long (1 hour to 1 year), how to tell a hit from a miss, how to add your own domain, how to purge, and how to fix common problems.
+- [Firewalls](https://ibee.ai/docs/network-security/firewalls.md): Control which traffic reaches your IBEE VMs with firewall groups. What the default group allows, what happens with no rules, whether replies and outbound traffic are filtered, how groups work with the firewall inside the VM, and the limits.
+- [Create firewall rules](https://ibee.ai/docs/network-security/firewalls/create-firewall-rules.md): Add, change and delete inbound rules in an IBEE firewall group — every field and default, how to allow one address or a range (CIDR), safe starting rule sets, outbound rules with the API, and the exact error messages.
+- [VPC](https://ibee.ai/docs/network-security/vpc-ip-management.md): Create a private network (VPC) for your IBEE VMs. Which address ranges you can use (/22 to /28), what Private only and Managed NAT Gateway mean for internet access, subnets, attaching VMs, NAT port forwarding, limits and the exact errors.
+- [Reserved IPs](https://ibee.ai/docs/network-security/vpc-ip-management/reserved-ips.md): Keep a public IPv4 address that belongs to your workspace, not to one VM. Reserve or convert an address, attach and move it between VMs, use it on a NAT gateway, release it safely, and fix the common errors.
+- [Virtual IPs](https://ibee.ai/docs/network-security/vpc-ip-management/virtual-ips.md): Reserve a private address in a VPC subnet that several of your VMs can take over, for MetalLB and Kubernetes LoadBalancer services. Requirements (a NAT VPC), choosing the address, exposing it with a Reserved IP or a port forward, MetalLB setup, and the exact errors.
+- [VM backups](https://ibee.ai/docs/tools/backups.md): Automatic, scheduled copies of a Cloud VM or GPU VM. What's included, the schedule and how long copies are kept, how they're billed, what a restore overwrites, and how backups differ from snapshots.
+- [Enable backups](https://ibee.ai/docs/tools/backups/enable-backups.md): Turn on automatic daily or weekly backups for a Cloud VM or GPU VM, choose the time, check that the first backup ran, and turn backups off. With the portal, CLI and API.
+- [Restore from backup](https://ibee.ai/docs/tools/backups/restore-from-backup.md): Recover a Cloud VM or GPU VM from an automatic backup. Choose between replacing the VM, creating a new VM, or restoring one disk; what each mode overwrites; and how to mount restored volumes.
+- [Backup pricing](https://ibee.ai/docs/tools/backups/backup-pricing.md): How VM backups are billed. You pay per GB per month for the storage recovery points use, for as long as they exist; running a backup or a restore costs nothing extra. How to find the price, estimate a bill and keep it down.
+- [VM snapshots](https://ibee.ai/docs/tools/snapshots.md): On-demand copies of a Cloud VM or GPU VM's disks. What a snapshot captures, how long it's kept and what it costs, whether it's consistent, what a restore overwrites, and how snapshots differ from backups.
+- [Create a snapshot](https://ibee.ai/docs/tools/snapshots/create-a-snapshot.md): Take an on-demand snapshot of a Cloud VM or GPU VM from the VM's Snapshots tab, Tools → Snapshots, the CLI or the API. Choose which disks to capture, make the copy consistent, and check it worked.
+- [Restore a snapshot](https://ibee.ai/docs/tools/snapshots/restore-a-snapshot.md): Roll a Cloud VM or GPU VM back to a snapshot, build a new VM from it, or roll back one disk. What each mode overwrites, how long the VM is stopped, and how to mount restored volumes.
+- [ISOs](https://ibee.ai/docs/tools/isos.md): An ISO is an installer disk image, such as an operating system installer, that you add to IBEE from a public URL. What the ISOs page does, its limits, and what to use while ISO uploads are unavailable.
+- [SSH Keys](https://ibee.ai/docs/tools/ssh-keys.md): An SSH key lets you log in to a Linux VM without a password. Create or import a key in the portal, add it when you deploy a VM, connect with it, and add or remove keys on a running VM.
+- [API Tokens](https://ibee.ai/docs/tools/api-tokens.md): A platform API token lets scripts, the CLI, the SDKs and Terraform manage your IBEE resources. Create one with only the permissions it needs, use it, and revoke it when you are done.
+- [Secret Manager](https://ibee.ai/docs/tools/secret-manager.md): IBEE Secret Manager stores your passwords, API keys, tokens and certificates encrypted and versioned, and your apps read them at run time with Vault-compatible tools (the bao or vault CLI, Vault SDKs, plain HTTP or External Secrets). What it is, how it works, what it supports and what it costs.
+- [Secret Manager quickstart](https://ibee.ai/docs/tools/secret-manager/quickstart.md): Enable IBEE Secret Manager in a workspace, save your first secret in the portal, and read it from the bao or vault CLI with a 60-second session, in about five minutes. Then give your application its own app credential.
+- [Secret Manager concepts](https://ibee.ai/docs/tools/secret-manager/concepts.md): How IBEE Secret Manager is organized - workspaces as environments, the namespace, locations and addresses, the secret/ and ibee-managed/ stores, paths and folders, versions and retention, check-and-set, delete versus destroy, roll back, and read-only or suspended workspaces.
+- [Enable Secret Manager](https://ibee.ai/docs/tools/secret-manager/enable.md): Turn on IBEE Secret Manager for a workspace in the portal or with the API - choose the location, the namespace and how many versions each secret keeps, follow setup, and fix billing, name and setup errors.
+- [Manage secrets in the portal](https://ibee.ai/docs/tools/secret-manager/manage-secrets.md): Create, browse, search, view and update secrets in IBEE Secret Manager from the portal - bulk-edit values, save new versions, roll back, delete, undelete or destroy versions, set how many versions a secret keeps, and delete a secret.
+- [App credentials](https://ibee.ai/docs/tools/secret-manager/app-credentials.md): Give each application, VM, CI job or Kubernetes cluster its own login to IBEE Secret Manager - an AppRole Role ID and Secret ID with read-only or read-write access to every secret or one folder. Create, hand over, rotate and revoke app credentials.
+- [Read secrets from your app](https://ibee.ai/docs/tools/secret-manager/connect-apps.md): Connect applications and scripts to IBEE Secret Manager over the Vault API - the address, namespace and token every client needs, then the bao and vault CLI, bao agent, Python (hvac), Node.js and curl, with token renewal, caching, retries and rate limits.
+- [Kubernetes with External Secrets](https://ibee.ai/docs/tools/secret-manager/kubernetes.md): Sync IBEE Secret Manager secrets into Kubernetes Secrets with External Secrets Operator (ESO) and an app credential - install ESO, store the Secret ID, create a SecretStore and an ExternalSecret, use TLS and registry templates, choose a refresh interval, and fix sync errors.
+- [Manage Secret Manager with the IBEE API](https://ibee.ai/docs/tools/secret-manager/api.md): Automate IBEE Secret Manager with an API token - enable it, list and search secret names, read and change secret settings, manage versions and app credentials. Scopes, roles, every operation, examples with curl, and errors. The API never reads or writes secret values.
+- [Secret Manager access and security](https://ibee.ai/docs/tools/secret-manager/access-and-security.md): Who can see and change secrets in IBEE Secret Manager - workspace roles, API token scopes, app credential permissions, identity verification and restricted workspaces - how your secrets are protected, and good practices for least privilege, rotation and leaks.
+- [Secret Manager pricing](https://ibee.ai/docs/tools/secret-manager/pricing.md): What IBEE Secret Manager costs - ₹3 per secret per month, ₹3 per extra kept version per month and ₹4 per 10,000 operations, excluding GST. How storage and operations are counted, what is never billed, worked examples, and how to keep the bill low.
+- [Secret Manager limits](https://ibee.ai/docs/tools/secret-manager/limits.md): Every limit in IBEE Secret Manager - namespace and path rules, secret size, versions, metadata, app credentials, token lifetimes, request rate limits per namespace and IP address, request size and timeouts.
+- [Troubleshooting Secret Manager](https://ibee.ai/docs/tools/secret-manager/troubleshooting.md): Fix IBEE Secret Manager errors - Vault API answers from apps, the CLI and External Secrets (404, 403 permission denied, 400 check-and-set, 429, 503), IBEE API error codes, and portal messages - with what each one means and what to do.
+- [Email Service](https://ibee.ai/docs/tools/email-service.md): Email Service sends transactional email, such as receipts and password resets, from your own domain. Choose a plan, add and verify your domain, register senders, create an API key, and send over HTTPS or SMTP. Includes limits, errors, suppressions and signed webhooks.
+- [Platform Fundamentals](https://ibee.ai/docs/platform-fundamentals.md): The ideas that apply to every IBEE product. Organizations and workspaces, team roles, billing, limits and activity logs, and a checklist for setting up a new organization.
+- [Organizations and tenancy model](https://ibee.ai/docs/platform-fundamentals/organizations-and-tenancy-model.md): How IBEE groups your account into organizations and workspaces, what lives at each level, how many you can have, and how to switch between them, create workspaces and choose a layout.
+- [Organization Settings](https://ibee.ai/docs/platform-fundamentals/organization-settings.md): The Organization Details page holds your organization's name, type, legal name, billing address and tax number, which IBEE prints on invoices. Who can edit it, how to change it, how GST verification works, and what changing the country does.
+- [Team Members & Access Roles](https://ibee.ai/docs/platform-fundamentals/team-members-access-roles.md): Invite people to your IBEE organization and give each one a role (Admin, Technical, Collaborator or Billing) and the workspaces they can reach. What each role can do, how invitations work and expire, how to change or remove access, and how to transfer ownership.
+- [Activity logs](https://ibee.ai/docs/platform-fundamentals/activity-logs.md): Activity Logs is your organization's record of who did what, when, and whether it worked. Who can see it, what each event shows, how to search and filter, how far back it goes, and how to export it as CSV.
+- [Billing and usage](https://ibee.ai/docs/platform-fundamentals/billing-and-usage.md): How IBEE charges you. A prepaid wallet (or Invoice Billing), how usage is measured and collected, the billing pages, the check before every create and what each refusal means, and what happens when your balance runs out.
+- [Limits & Quotas](https://ibee.ai/docs/platform-fundamentals/limits-and-quotas.md): A limit is the most of something your organization can have, such as 4 CPU VMs or 500 GB of block storage. See your plan's allowances, compare the plans, and ask for more organizations, workspaces or a higher plan.
+- [Support](https://ibee.ai/docs/support.md): The Support Center is where you ask IBEE's team for help with sales, billing or technical problems. Who can use it, which category to pick, how a request moves from Received to Closed, and how long you have to reply or reopen.
+- [Contact Support](https://ibee.ai/docs/support/contact-support.md): Every way to reach IBEE, which one to use for what, and what to include so your question is answered the first time. Portal requests, support, sales and abuse email addresses, and how replies reach you.
+- [Create a Support Request](https://ibee.ai/docs/support/create-a-request.md): Open a Technical, Billing or Sales support request in the IBEE portal. Pick the product and resource, say how it affects you, describe the problem, add screenshots, then follow, reply to and reopen the request.
 
 ## API Reference
 
-- [Introduction](https://ibee.ai/docs/api-reference/introduction.md): Overview of the IBEE Solutions public API.
-- [Authentication](https://ibee.ai/docs/api-reference/authentication.md): Learn how to create API tokens and authenticate your requests.
-- [Rate limits](https://ibee.ai/docs/api-reference/rate-limits.md): Understand API request limits and how to handle them.
-- [SDKs](https://ibee.ai/docs/api-reference/sdk-overview.md): Official Python and TypeScript SDKs for the IBEE Solutions API.
-- [CLI](https://ibee.ai/docs/api-reference/cli.md): Manage compute, networking, storage, and secrets from your terminal.
-- [Terraform](https://ibee.ai/docs/api-reference/terraform.md): Install the IBEE Terraform provider, authenticate to a workspace, and manage infrastructure as code.
-- [Examples](https://ibee.ai/docs/api-reference/examples.md): Short, runnable examples for IBEE products with the Python SDK, TypeScript SDK, CLI, and Terraform provider.
-- [List secret stores](https://ibee.ai/docs/api-reference/secret-store/list-secret-stores.md)
-- [Create secret store](https://ibee.ai/docs/api-reference/secret-store/create-secret-store.md)
-- [Get secret store](https://ibee.ai/docs/api-reference/secret-store/get-secret-store.md)
-- [Update secret store](https://ibee.ai/docs/api-reference/secret-store/update-secret-store.md)
-- [Archive secret store](https://ibee.ai/docs/api-reference/secret-store/archive-secret-store.md)
-- [Unarchive secret store](https://ibee.ai/docs/api-reference/secret-store/unarchive-secret-store.md)
-- [Permanently delete secret store](https://ibee.ai/docs/api-reference/secret-store/permanently-delete-secret-store.md)
-- [List secrets](https://ibee.ai/docs/api-reference/secret-store/list-secrets.md)
-- [Create secret](https://ibee.ai/docs/api-reference/secret-store/create-secret.md)
-- [Batch-create secrets](https://ibee.ai/docs/api-reference/secret-store/batch-create-secrets.md)
-- [Get secret metadata](https://ibee.ai/docs/api-reference/secret-store/get-secret.md)
-- [Delete secret](https://ibee.ai/docs/api-reference/secret-store/delete-secret.md)
-- [Get secret value](https://ibee.ai/docs/api-reference/secret-store/get-secret-value.md)
-- [Replace secret value](https://ibee.ai/docs/api-reference/secret-store/update-secret-value.md)
-- [Patch secret value](https://ibee.ai/docs/api-reference/secret-store/patch-secret-value.md)
-- [Undelete secret versions](https://ibee.ai/docs/api-reference/secret-store/undelete-secret.md)
-- [Destroy secret versions](https://ibee.ai/docs/api-reference/secret-store/destroy-secret-versions.md)
-- [Permanently delete secret](https://ibee.ai/docs/api-reference/secret-store/permanently-delete-secret.md)
-- [List secret versions](https://ibee.ai/docs/api-reference/secret-store/list-secret-versions.md)
-- [Get secret version](https://ibee.ai/docs/api-reference/secret-store/get-secret-version.md)
-- [Roll back secret value](https://ibee.ai/docs/api-reference/secret-store/rollback-secret.md)
-- [List application identities](https://ibee.ai/docs/api-reference/secret-store/list-secret-identities.md)
-- [Create application identity](https://ibee.ai/docs/api-reference/secret-store/create-secret-identity.md)
-- [Get application identity](https://ibee.ai/docs/api-reference/secret-store/get-secret-identity.md)
-- [Delete application identity](https://ibee.ai/docs/api-reference/secret-store/delete-secret-identity.md)
-- [Update application identity](https://ibee.ai/docs/api-reference/secret-store/update-secret-identity.md)
-- [Disable application identity](https://ibee.ai/docs/api-reference/secret-store/disable-secret-identity.md)
-- [Enable application identity](https://ibee.ai/docs/api-reference/secret-store/enable-secret-identity.md)
-- [Get application identity access details](https://ibee.ai/docs/api-reference/secret-store/get-secret-identity-access.md)
-- [Rotate AppRole secret ID](https://ibee.ai/docs/api-reference/secret-store/rotate-secret-identity-secret-id.md)
-- [Revoke application identity sessions](https://ibee.ai/docs/api-reference/secret-store/revoke-secret-identity-sessions.md)
-- [List application identity scopes](https://ibee.ai/docs/api-reference/secret-store/list-secret-identity-scopes.md)
-- [Add application identity scope](https://ibee.ai/docs/api-reference/secret-store/create-secret-identity-scope.md)
-- [Delete application identity scope](https://ibee.ai/docs/api-reference/secret-store/delete-secret-identity-scope.md)
-- [Update application identity scope](https://ibee.ai/docs/api-reference/secret-store/update-secret-identity-scope.md)
+- [API overview](https://ibee.ai/docs/api-reference/introduction.md): Make your first IBEE API call in five steps, then learn the base URL, workspace_id, request headers, status codes, error codes and what to do about each one.
+- [Authentication](https://ibee.ai/docs/api-reference/authentication.md): Create an IBEE API token, choose its permissions, workspaces and expiry (7 days to 1 year, or none), send it as a Bearer token, and fix 401 and 403 errors.
+- [Rate limits](https://ibee.ai/docs/api-reference/rate-limits.md): What limits the IBEE API applies today, how to handle 429 and 503 answers safely, and the retry settings the SDKs, CLI and Terraform use (in seconds).
+- [Asynchronous operations](https://ibee.ai/docs/api-reference/asynchronous-operations.md): Which IBEE API writes return before they finish, how to poll them to a final state with curl, how long to wait, and what to do on a timeout.
+- [Lists and paging](https://ibee.ai/docs/api-reference/lists-and-paging.md): How every IBEE API list answers, which ones return pages, their default and maximum page sizes, and a curl loop that reads every page.
+- [SDKs](https://ibee.ai/docs/api-reference/sdk-overview.md): Install the IBEE Python and TypeScript SDKs (0.11.0), make a first call, create a VM, and handle errors and retries.
+- [CLI](https://ibee.ai/docs/api-reference/cli.md): Install the IBEE CLI (ibee 0.11.0), sign it in with an API token, run your first commands, follow VM operations, and read its errors and exit codes.
+- [Terraform](https://ibee.ai/docs/api-reference/terraform.md): Install the IBEE Terraform provider (devs-ibee/ibee 0.12.0), connect it to a workspace, create and destroy a VPC, and read its timeouts, retries and errors.
+- [Examples](https://ibee.ai/docs/api-reference/examples.md): Clone the IBEE examples repository and run short, working examples for every product with the Python SDK, TypeScript SDK, CLI, curl and Terraform.
+- [Get Secret Manager status](https://ibee.ai/docs/api-reference/secret-manager/get-secret-manager-workspace.md)
+- [Enable Secret Manager](https://ibee.ai/docs/api-reference/secret-manager/enable-secret-manager-workspace.md)
+- [Check a namespace name](https://ibee.ai/docs/api-reference/secret-manager/check-secret-manager-namespace-availability.md)
+- [Get a Secret Manager operation](https://ibee.ai/docs/api-reference/secret-manager/get-secret-manager-operation.md)
+- [List secret types](https://ibee.ai/docs/api-reference/secret-manager/list-secret-manager-secret-types.md)
+- [List secrets](https://ibee.ai/docs/api-reference/secret-manager/list-secret-manager-secrets.md)
+- [Search secrets](https://ibee.ai/docs/api-reference/secret-manager/search-secret-manager-catalog.md)
+- [Get secret metadata](https://ibee.ai/docs/api-reference/secret-manager/get-secret-manager-secret-metadata.md)
+- [Create or update secret metadata](https://ibee.ai/docs/api-reference/secret-manager/update-secret-manager-secret-metadata.md)
+- [Delete a secret permanently](https://ibee.ai/docs/api-reference/secret-manager/delete-secret-manager-secret.md)
+- [Get secret version history](https://ibee.ai/docs/api-reference/secret-manager/get-secret-manager-secret-history.md)
+- [Delete secret versions](https://ibee.ai/docs/api-reference/secret-manager/delete-secret-manager-secret-versions.md)
+- [Undelete secret versions](https://ibee.ai/docs/api-reference/secret-manager/undelete-secret-manager-secret-versions.md)
+- [Destroy secret versions](https://ibee.ai/docs/api-reference/secret-manager/destroy-secret-manager-secret-versions.md)
+- [List app credentials](https://ibee.ai/docs/api-reference/secret-manager/list-secret-manager-app-credentials.md)
+- [Create an app credential](https://ibee.ai/docs/api-reference/secret-manager/create-secret-manager-app-credential.md)
+- [Get an app credential](https://ibee.ai/docs/api-reference/secret-manager/get-secret-manager-app-credential.md)
+- [Revoke an app credential](https://ibee.ai/docs/api-reference/secret-manager/revoke-secret-manager-app-credential.md)
+- [Issue a secret ID](https://ibee.ai/docs/api-reference/secret-manager/issue-secret-manager-app-credential-secret-id.md)
 - [List buckets](https://ibee.ai/docs/api-reference/object-storage/list-buckets.md)
 - [Create bucket](https://ibee.ai/docs/api-reference/object-storage/create-bucket.md)
 - [Get bucket](https://ibee.ai/docs/api-reference/object-storage/get-bucket.md)
 - [Delete bucket](https://ibee.ai/docs/api-reference/object-storage/delete-bucket.md)
 - [Update bucket settings](https://ibee.ai/docs/api-reference/object-storage/update-bucket.md)
+- [Get bucket lifecycle rules](https://ibee.ai/docs/api-reference/object-storage/get-bucket-lifecycle.md)
+- [Set bucket lifecycle rules](https://ibee.ai/docs/api-reference/object-storage/set-bucket-lifecycle.md)
+- [Delete bucket lifecycle rules](https://ibee.ai/docs/api-reference/object-storage/delete-bucket-lifecycle.md)
+- [Get bucket CORS rules](https://ibee.ai/docs/api-reference/object-storage/get-bucket-cors.md)
+- [Set bucket CORS rules](https://ibee.ai/docs/api-reference/object-storage/set-bucket-cors.md)
+- [Delete bucket CORS rules](https://ibee.ai/docs/api-reference/object-storage/delete-bucket-cors.md)
+- [Get bucket object lock configuration](https://ibee.ai/docs/api-reference/object-storage/get-bucket-object-lock.md)
+- [Set bucket default retention](https://ibee.ai/docs/api-reference/object-storage/set-bucket-object-lock.md)
+- [Get bucket event notifications](https://ibee.ai/docs/api-reference/object-storage/get-bucket-notifications.md)
+- [Set bucket event notifications](https://ibee.ai/docs/api-reference/object-storage/set-bucket-notifications.md)
+- [Delete bucket event notifications](https://ibee.ai/docs/api-reference/object-storage/delete-bucket-notifications.md)
+- [Get bucket custom domains](https://ibee.ai/docs/api-reference/object-storage/get-bucket-custom-domains.md)
+- [Add a bucket custom domain](https://ibee.ai/docs/api-reference/object-storage/add-bucket-custom-domain.md)
+- [Remove a bucket custom domain](https://ibee.ai/docs/api-reference/object-storage/remove-bucket-custom-domain.md)
+- [Get bucket metrics](https://ibee.ai/docs/api-reference/object-storage/get-bucket-metrics.md)
+- [Create an upload link](https://ibee.ai/docs/api-reference/object-storage/create-object-upload-link.md)
+- [Create a download link](https://ibee.ai/docs/api-reference/object-storage/create-object-download-link.md)
+- [Get object metadata](https://ibee.ai/docs/api-reference/object-storage/get-object-metadata.md)
 - [List S3 credentials](https://ibee.ai/docs/api-reference/object-storage/list-s-3-credentials.md)
 - [Create S3 credential](https://ibee.ai/docs/api-reference/object-storage/create-s-3-credential.md)
 - [Get S3 credential](https://ibee.ai/docs/api-reference/object-storage/get-s-3-credential.md)
+- [Delete S3 credential](https://ibee.ai/docs/api-reference/object-storage/delete-s-3-credential.md)
 - [Revoke S3 credential](https://ibee.ai/docs/api-reference/object-storage/revoke-s-3-credential.md)
 - [List VPC-enabled sites](https://ibee.ai/docs/api-reference/vpcs/list-networking-sites.md)
 - [List VPCs](https://ibee.ai/docs/api-reference/vpcs/list-vpcs.md)
@@ -156,23 +177,25 @@
 - [Create a VPC subnet](https://ibee.ai/docs/api-reference/vpcs/create-vpc-subnet.md)
 - [Get a VPC subnet](https://ibee.ai/docs/api-reference/vpcs/get-vpc-subnet.md)
 - [Delete a VPC subnet](https://ibee.ai/docs/api-reference/vpcs/delete-vpc-subnet.md)
-- [Update a VPC subnet](https://ibee.ai/docs/api-reference/vpcs/update-vpc-subnet.md)
 - [List nodes attached to a VPC](https://ibee.ai/docs/api-reference/vpcs/list-vpc-nodes.md)
 - [Attach a node to a VPC](https://ibee.ai/docs/api-reference/vpcs/attach-vpc-node.md)
 - [Detach a node from a VPC](https://ibee.ai/docs/api-reference/vpcs/detach-vpc-node.md)
 - [List NAT gateways](https://ibee.ai/docs/api-reference/vpcs/list-nat-gateways.md)
 - [Create a NAT gateway](https://ibee.ai/docs/api-reference/vpcs/create-nat-gateway.md)
 - [Delete a NAT gateway](https://ibee.ai/docs/api-reference/vpcs/delete-nat-gateway.md)
+- [Swap the NAT gateway public IP](https://ibee.ai/docs/api-reference/vpcs/update-nat-gateway-public-ip.md)
 - [List NAT port-forwarding rules](https://ibee.ai/docs/api-reference/vpcs/list-nat-port-forwarding-rules.md)
 - [Create a NAT port-forwarding rule](https://ibee.ai/docs/api-reference/vpcs/create-nat-port-forwarding-rule.md)
 - [Delete a NAT port-forwarding rule](https://ibee.ai/docs/api-reference/vpcs/delete-nat-port-forwarding-rule.md)
 - [Update a NAT port-forwarding rule](https://ibee.ai/docs/api-reference/vpcs/update-nat-port-forwarding-rule.md)
 - [List Reserved IPs](https://ibee.ai/docs/api-reference/reserved-ips/list-reserved-ips.md)
 - [Reserve a public IP](https://ibee.ai/docs/api-reference/reserved-ips/reserve-ip.md)
+- [Convert a VM public IP to a Reserved IP](https://ibee.ai/docs/api-reference/reserved-ips/convert-reserved-ip.md)
 - [Get a Reserved IP](https://ibee.ai/docs/api-reference/reserved-ips/get-reserved-ip.md)
 - [Release a Reserved IP](https://ibee.ai/docs/api-reference/reserved-ips/release-reserved-ip.md)
 - [Update a Reserved IP](https://ibee.ai/docs/api-reference/reserved-ips/update-reserved-ip.md)
 - [Attach a Reserved IP](https://ibee.ai/docs/api-reference/reserved-ips/attach-reserved-ip.md)
+- [Attach a Reserved IP to a VM without a VPC](https://ibee.ai/docs/api-reference/reserved-ips/attach-reserved-ip-direct.md)
 - [Detach a Reserved IP](https://ibee.ai/docs/api-reference/reserved-ips/detach-reserved-ip.md)
 - [Move a Reserved IP](https://ibee.ai/docs/api-reference/reserved-ips/move-reserved-ip.md)
 - [List firewall groups](https://ibee.ai/docs/api-reference/firewalls/list-firewall-groups.md)
@@ -185,17 +208,20 @@
 - [List firewall group attachments](https://ibee.ai/docs/api-reference/firewalls/list-firewall-group-attachments.md)
 - [Attach a VM to a firewall group](https://ibee.ai/docs/api-reference/firewalls/attach-firewall-group.md)
 - [Detach a VM from a firewall group](https://ibee.ai/docs/api-reference/firewalls/detach-firewall-group.md)
+- [List load balancer regions](https://ibee.ai/docs/api-reference/load-balancers/list-load-balancer-regions.md)
 - [List load balancers](https://ibee.ai/docs/api-reference/load-balancers/list-load-balancers.md)
-- [Create an L4 load balancer](https://ibee.ai/docs/api-reference/load-balancers/create-l-4-load-balancer.md)
-- [Create an L7 load balancer](https://ibee.ai/docs/api-reference/load-balancers/create-l-7-load-balancer.md)
+- [Create a load balancer](https://ibee.ai/docs/api-reference/load-balancers/create-load-balancer.md)
 - [Get a load balancer](https://ibee.ai/docs/api-reference/load-balancers/get-load-balancer.md)
+- [Update a load balancer](https://ibee.ai/docs/api-reference/load-balancers/update-load-balancer.md)
 - [Delete a load balancer](https://ibee.ai/docs/api-reference/load-balancers/delete-load-balancer.md)
-- [Update an L4 load balancer](https://ibee.ai/docs/api-reference/load-balancers/update-l-4-load-balancer.md)
-- [Update an L7 load balancer](https://ibee.ai/docs/api-reference/load-balancers/update-l-7-load-balancer.md)
-- [Get load balancer status](https://ibee.ai/docs/api-reference/load-balancers/get-load-balancer-status.md)
+- [Get a load balancer operation](https://ibee.ai/docs/api-reference/load-balancers/get-load-balancer-operation.md)
+- [Get load balancer metrics](https://ibee.ai/docs/api-reference/load-balancers/get-load-balancer-metrics.md)
+- [Get load balancer metrics history](https://ibee.ai/docs/api-reference/load-balancers/get-load-balancer-metrics-history.md)
 - [List compute sites](https://ibee.ai/docs/api-reference/compute-catalog/list-compute-sites.md)
 - [List compute plans](https://ibee.ai/docs/api-reference/compute-catalog/list-compute-plans.md)
 - [List compute images](https://ibee.ai/docs/api-reference/compute-catalog/list-compute-images.md)
+- [List snapshot storage SKUs](https://ibee.ai/docs/api-reference/compute-catalog/list-snapshot-storage-plans.md)
+- [List backup storage SKUs](https://ibee.ai/docs/api-reference/compute-catalog/list-backup-storage-plans.md)
 - [List cloud VMs](https://ibee.ai/docs/api-reference/cloud-vms/list-cloud-vms.md)
 - [Create a cloud VM](https://ibee.ai/docs/api-reference/cloud-vms/create-cloud-vm.md)
 - [Get a cloud VM](https://ibee.ai/docs/api-reference/cloud-vms/get-cloud-vm.md)
@@ -207,17 +233,15 @@
 - [Update cloud VM access settings](https://ibee.ai/docs/api-reference/cloud-vms/update-cloud-vm-access.md)
 - [Precheck a cloud VM resize](https://ibee.ai/docs/api-reference/cloud-vms/precheck-cloud-vm-resize.md)
 - [Resize a cloud VM](https://ibee.ai/docs/api-reference/cloud-vms/resize-cloud-vm.md)
-- [Resize a cloud VM plan](https://ibee.ai/docs/api-reference/cloud-vms/resize-cloud-vm-plan.md)
-- [Resize a cloud VM root disk](https://ibee.ai/docs/api-reference/cloud-vms/resize-cloud-vm-root-disk.md)
 - [Attach a volume to a cloud VM](https://ibee.ai/docs/api-reference/cloud-vms/attach-cloud-vm-volume.md)
 - [Detach a volume from a cloud VM](https://ibee.ai/docs/api-reference/cloud-vms/detach-cloud-vm-volume.md)
-- [Acknowledge cloud VM mount guidance](https://ibee.ai/docs/api-reference/cloud-vms/acknowledge-cloud-vm-mount-guidance.md)
 - [List cloud VM events](https://ibee.ai/docs/api-reference/cloud-vms/list-cloud-vm-events.md)
 - [Get cloud VM metric timeseries](https://ibee.ai/docs/api-reference/cloud-vms/get-cloud-vm-metrics-timeseries.md)
 - [Get cloud VM monthly bandwidth](https://ibee.ai/docs/api-reference/cloud-vms/get-cloud-vm-bandwidth.md)
 - [List cloud VM snapshots](https://ibee.ai/docs/api-reference/cloud-vms/list-cloud-vm-snapshots.md)
 - [Create a cloud VM snapshot](https://ibee.ai/docs/api-reference/cloud-vms/create-cloud-vm-snapshot.md)
 - [Restore a cloud VM snapshot](https://ibee.ai/docs/api-reference/cloud-vms/restore-cloud-vm-snapshot.md)
+- [List Cloud VM snapshots in the workspace](https://ibee.ai/docs/api-reference/cloud-vms/list-all-cloud-vm-snapshots.md)
 - [Get a cloud VM snapshot](https://ibee.ai/docs/api-reference/cloud-vms/get-cloud-vm-snapshot.md)
 - [Delete a cloud VM snapshot](https://ibee.ai/docs/api-reference/cloud-vms/delete-cloud-vm-snapshot.md)
 - [Get a cloud VM snapshot restore](https://ibee.ai/docs/api-reference/cloud-vms/get-cloud-vm-snapshot-restore.md)
@@ -225,13 +249,15 @@
 - [Update a cloud VM backup policy](https://ibee.ai/docs/api-reference/cloud-vms/update-cloud-vm-backup-policy.md)
 - [Enable cloud VM backups](https://ibee.ai/docs/api-reference/cloud-vms/enable-cloud-vm-backups.md)
 - [Disable cloud VM backups](https://ibee.ai/docs/api-reference/cloud-vms/disable-cloud-vm-backups.md)
-- [Reschedule a cloud VM backup](https://ibee.ai/docs/api-reference/cloud-vms/reschedule-cloud-vm-backup.md)
 - [List cloud VM recovery points](https://ibee.ai/docs/api-reference/cloud-vms/list-cloud-vm-backup-runs.md)
-- [Run a cloud VM backup](https://ibee.ai/docs/api-reference/cloud-vms/create-cloud-vm-backup-run.md)
+- [Start a cloud VM backup now](https://ibee.ai/docs/api-reference/cloud-vms/create-cloud-vm-backup-run.md)
 - [Restore a cloud VM backup](https://ibee.ai/docs/api-reference/cloud-vms/restore-cloud-vm-backup.md)
+- [List Cloud VM backup runs in the workspace](https://ibee.ai/docs/api-reference/cloud-vms/list-all-cloud-vm-backup-runs.md)
 - [Get a cloud VM backup run](https://ibee.ai/docs/api-reference/cloud-vms/get-cloud-vm-backup-run.md)
+- [Delete a Cloud VM backup run](https://ibee.ai/docs/api-reference/cloud-vms/delete-cloud-vm-backup-run.md)
 - [Get a cloud VM backup restore](https://ibee.ai/docs/api-reference/cloud-vms/get-cloud-vm-backup-restore.md)
 - [Get operation status](https://ibee.ai/docs/api-reference/cloud-vms/get-compute-operation.md)
+- [Cancel a queued cloud VM backup restore](https://ibee.ai/docs/api-reference/cloud-vms/cancel-cloud-vm-backup-restore.md)
 - [List GPU VMs](https://ibee.ai/docs/api-reference/gpu-vms/list-gpu-vms.md)
 - [Create a GPU VM](https://ibee.ai/docs/api-reference/gpu-vms/create-gpu-vm.md)
 - [Get a GPU VM](https://ibee.ai/docs/api-reference/gpu-vms/get-gpu-vm.md)
@@ -243,17 +269,15 @@
 - [Update GPU VM access settings](https://ibee.ai/docs/api-reference/gpu-vms/update-gpu-vm-access.md)
 - [Precheck a GPU VM resize](https://ibee.ai/docs/api-reference/gpu-vms/precheck-gpu-vm-resize.md)
 - [Resize a GPU VM](https://ibee.ai/docs/api-reference/gpu-vms/resize-gpu-vm.md)
-- [Resize a GPU VM plan](https://ibee.ai/docs/api-reference/gpu-vms/resize-gpu-vm-plan.md)
-- [Resize a GPU VM root disk](https://ibee.ai/docs/api-reference/gpu-vms/resize-gpu-vm-root-disk.md)
 - [Attach a volume to a GPU VM](https://ibee.ai/docs/api-reference/gpu-vms/attach-gpu-vm-volume.md)
 - [Detach a volume from a GPU VM](https://ibee.ai/docs/api-reference/gpu-vms/detach-gpu-vm-volume.md)
-- [Acknowledge GPU VM mount guidance](https://ibee.ai/docs/api-reference/gpu-vms/acknowledge-gpu-vm-mount-guidance.md)
 - [List GPU VM events](https://ibee.ai/docs/api-reference/gpu-vms/list-gpu-vm-events.md)
 - [Get GPU VM metric timeseries](https://ibee.ai/docs/api-reference/gpu-vms/get-gpu-vm-metrics-timeseries.md)
 - [Get GPU VM monthly bandwidth](https://ibee.ai/docs/api-reference/gpu-vms/get-gpu-vm-bandwidth.md)
 - [List GPU VM snapshots](https://ibee.ai/docs/api-reference/gpu-vms/list-gpu-vm-snapshots.md)
 - [Create a GPU VM snapshot](https://ibee.ai/docs/api-reference/gpu-vms/create-gpu-vm-snapshot.md)
 - [Restore a GPU VM snapshot](https://ibee.ai/docs/api-reference/gpu-vms/restore-gpu-vm-snapshot.md)
+- [List Gpu VM snapshots in the workspace](https://ibee.ai/docs/api-reference/gpu-vms/list-all-gpu-vm-snapshots.md)
 - [Get a GPU VM snapshot](https://ibee.ai/docs/api-reference/gpu-vms/get-gpu-vm-snapshot.md)
 - [Delete a GPU VM snapshot](https://ibee.ai/docs/api-reference/gpu-vms/delete-gpu-vm-snapshot.md)
 - [Get a GPU VM snapshot restore](https://ibee.ai/docs/api-reference/gpu-vms/get-gpu-vm-snapshot-restore.md)
@@ -261,30 +285,27 @@
 - [Update a GPU VM backup policy](https://ibee.ai/docs/api-reference/gpu-vms/update-gpu-vm-backup-policy.md)
 - [Enable GPU VM backups](https://ibee.ai/docs/api-reference/gpu-vms/enable-gpu-vm-backups.md)
 - [Disable GPU VM backups](https://ibee.ai/docs/api-reference/gpu-vms/disable-gpu-vm-backups.md)
-- [Reschedule a GPU VM backup](https://ibee.ai/docs/api-reference/gpu-vms/reschedule-gpu-vm-backup.md)
 - [List GPU VM recovery points](https://ibee.ai/docs/api-reference/gpu-vms/list-gpu-vm-backup-runs.md)
-- [Run a GPU VM backup](https://ibee.ai/docs/api-reference/gpu-vms/create-gpu-vm-backup-run.md)
+- [Start a GPU VM backup now](https://ibee.ai/docs/api-reference/gpu-vms/create-gpu-vm-backup-run.md)
 - [Restore a GPU VM backup](https://ibee.ai/docs/api-reference/gpu-vms/restore-gpu-vm-backup.md)
+- [List Gpu VM backup runs in the workspace](https://ibee.ai/docs/api-reference/gpu-vms/list-all-gpu-vm-backup-runs.md)
 - [Get a GPU VM backup run](https://ibee.ai/docs/api-reference/gpu-vms/get-gpu-vm-backup-run.md)
+- [Delete a Gpu VM backup run](https://ibee.ai/docs/api-reference/gpu-vms/delete-gpu-vm-backup-run.md)
 - [Get a GPU VM backup restore](https://ibee.ai/docs/api-reference/gpu-vms/get-gpu-vm-backup-restore.md)
-- [Create a VM console session](https://ibee.ai/docs/api-reference/vm-console/create-vm-console-session.md)
-- [Get a VM console session](https://ibee.ai/docs/api-reference/vm-console/get-vm-console-session.md)
-- [Close a VM console session](https://ibee.ai/docs/api-reference/vm-console/close-vm-console-session.md)
-- [Check resource billing eligibility](https://ibee.ai/docs/api-reference/billing/check-resource-eligibility.md)
+- [Cancel a queued GPU VM backup restore](https://ibee.ai/docs/api-reference/gpu-vms/cancel-gpu-vm-backup-restore.md)
+- [List block storage plans](https://ibee.ai/docs/api-reference/block-storage/list-block-storage-plans.md)
 - [List block-storage volumes](https://ibee.ai/docs/api-reference/block-storage/list-block-volumes.md)
 - [Create block-storage volume](https://ibee.ai/docs/api-reference/block-storage/create-block-volume.md)
 - [Get block-storage volume](https://ibee.ai/docs/api-reference/block-storage/get-block-volume.md)
 - [Delete block-storage volume](https://ibee.ai/docs/api-reference/block-storage/delete-block-volume.md)
 - [List block-volume operations](https://ibee.ai/docs/api-reference/block-storage/list-block-volume-operations.md)
-- [Attach block-storage volume](https://ibee.ai/docs/api-reference/block-storage/attach-block-volume.md)
-- [Detach block-storage volume](https://ibee.ai/docs/api-reference/block-storage/detach-block-volume.md)
 - [Resize block-storage volume](https://ibee.ai/docs/api-reference/block-storage/resize-block-volume.md)
-- [Generate CDN object URL](https://ibee.ai/docs/api-reference/cdn/generate-cdn-url.md)
 - [List CDN distributions](https://ibee.ai/docs/api-reference/cdn/list-cdn-distributions.md)
 - [Create CDN distribution](https://ibee.ai/docs/api-reference/cdn/create-cdn-distribution.md)
 - [Get CDN distribution](https://ibee.ai/docs/api-reference/cdn/get-cdn-distribution.md)
 - [Delete CDN distribution](https://ibee.ai/docs/api-reference/cdn/delete-cdn-distribution.md)
 - [Update CDN distribution](https://ibee.ai/docs/api-reference/cdn/update-cdn-distribution.md)
+- [Get CDN distribution metrics](https://ibee.ai/docs/api-reference/cdn/get-cdn-distribution-metrics.md)
 - [Get static website configuration](https://ibee.ai/docs/api-reference/cdn/get-cdn-website-config.md)
 - [Enable or update static website configuration](https://ibee.ai/docs/api-reference/cdn/update-cdn-website-config.md)
 - [Disable static website configuration](https://ibee.ai/docs/api-reference/cdn/delete-cdn-website-config.md)
@@ -301,7 +322,6 @@
 - [Delete registry](https://ibee.ai/docs/api-reference/container-registry/delete-container-registry.md)
 - [Change registry visibility](https://ibee.ai/docs/api-reference/container-registry/update-container-registry-visibility.md)
 - [Retry registry provisioning](https://ibee.ai/docs/api-reference/container-registry/retry-container-registry-provisioning.md)
-- [Empty registry](https://ibee.ai/docs/api-reference/container-registry/empty-container-registry.md)
 - [Get registry storage plan](https://ibee.ai/docs/api-reference/container-registry/get-container-registry-package.md)
 - [Upgrade registry storage plan](https://ibee.ai/docs/api-reference/container-registry/upgrade-container-registry-package.md)
 - [List registry access tokens](https://ibee.ai/docs/api-reference/container-registry/list-container-registry-access-tokens.md)
@@ -319,12 +339,27 @@
 - [List vulnerabilities](https://ibee.ai/docs/api-reference/container-registry/list-container-registry-vulnerabilities.md)
 - [List SBOMs](https://ibee.ai/docs/api-reference/container-registry/list-container-registry-sboms.md)
 - [Get SBOM](https://ibee.ai/docs/api-reference/container-registry/get-container-registry-sbom.md)
-- [Download SBOM](https://ibee.ai/docs/api-reference/container-registry/download-container-registry-sbom.md)
 - [Get registry metrics](https://ibee.ai/docs/api-reference/container-registry/get-container-registry-metrics.md)
+- [Get the organization wallet](https://ibee.ai/docs/api-reference/billing/get-billing-wallet.md)
+- [Create a wallet top-up link](https://ibee.ai/docs/api-reference/billing/create-billing-topup.md)
 
 ## Changelog
 
 - [Changelog](https://ibee.ai/docs/changelog.md): Product updates, fixes, and security notices for IBEE Cloud — compute, GPU VMs, storage, networking, the API, and the CLI.
+- [November 29, 2026 (0.15.1)](https://ibee.ai/docs/2026-11-29-public-api-contract-0-15-1.md)
+- [November 27, 2026 (0.15.0)](https://ibee.ai/docs/2026-11-27-public-api-contract-0-15-0.md)
+- [November 25, 2026](https://ibee.ai/docs/2026-11-25-secret-manager-docs.md)
+- [November 24, 2026](https://ibee.ai/docs/2026-11-24-public-api-contract-0-14-1.md)
+- [November 20, 2026](https://ibee.ai/docs/2026-11-20-public-api-contract-0-14-0.md)
+- [November 18, 2026](https://ibee.ai/docs/2026-11-18-public-api-contract-0-13-0.md)
+- [November 15, 2026](https://ibee.ai/docs/2026-11-15-public-api-contract-0-11-0.md)
+- [November 12, 2026](https://ibee.ai/docs/2026-11-12-public-api-contract-0-10-0.md)
+- [November 4, 2026](https://ibee.ai/docs/2026-11-04-public-api-contract-0-9-1.md)
+- [November 3, 2026](https://ibee.ai/docs/2026-11-03-public-api-contract-0-8-0.md)
+- [October 30, 2026](https://ibee.ai/docs/2026-10-30-public-api-contract-0-7-1.md)
+- [October 29, 2026](https://ibee.ai/docs/2026-10-29-public-api-contract-0-6-3.md)
+- [October 28, 2026](https://ibee.ai/docs/2026-10-28-public-api-contract-0-6-1.md)
+- [October 27, 2026](https://ibee.ai/docs/2026-10-27-public-api-contract-0-6-0.md)
 - [October 20, 2026](https://ibee.ai/docs/2026-10-20-public-api-contract-0-5-0.md)
 - [October 19, 2026](https://ibee.ai/docs/2026-10-19-public-api-contract-0-4-0.md)
 - [May 1, 2026](https://ibee.ai/docs/2026-05-01-cve-2026-31431-mitigation.md)
