@@ -3,7 +3,7 @@
 terraform {
   required_version = ">= 1.11.0"
   required_providers {
-    ibee = { source = "devs-ibee/ibee", version = "~> 0.12.0" }
+    ibee = { source = "ibee/ibee", version = "~> 0.12.0" }
   }
 }
 
@@ -54,28 +54,3 @@ output "s3_secret_access_key" {
   value     = ibee_s3_credential.app.secret_access_key
   sensitive = true
 }
-
-output "vault_endpoint" {
-  value = ibee_secret_manager.this.endpoint
-}
-
-output "secret_path" {
-  value = ibee_secret_manager_secret.s3.path
-}
-
-output "app_role_id" {
-  value = ibee_secret_manager_app_credential.app.role_id
-}
-
-output "app_secret_id" {
-  value     = ibee_secret_manager_app_credential.app.secret_id
-  sensitive = true
-}
-
-# After apply, put the S3 key into the secret with bao, signed in with a
-# read_write login (or paste it in the portal):
-#
-#   export BAO_ADDR="$(terraform output -raw vault_endpoint)" BAO_NAMESPACE=<secret_namespace>
-#   terraform output -raw s3_secret_access_key |
-#     bao kv put -mount=secret "$(terraform output -raw secret_path)" \
-#       AWS_ACCESS_KEY_ID="$(terraform output -raw s3_access_key_id)" AWS_SECRET_ACCESS_KEY=-
