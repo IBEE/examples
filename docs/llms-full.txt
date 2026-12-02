@@ -2627,15 +2627,15 @@ The VM disappears from the list when deletion finishes, and billing stops.
 ---
 title: Instance types
 url: https://ibee.ai/docs/infrastructure/cloud-vms/instance-types
-description: Every Cloud VM plan with its vCPUs, memory, root disk and included outbound data; how to choose between Standard and Performance; what's billed on top; and how to list plans with the CLI or API.
-last_updated: 2026-10-30
+description: Every Cloud VM plan with its vCPUs, memory, root disk, network speed and included outbound data; how to choose between Standard and Performance; what's billed on top; and how to list plans with the CLI or API.
+last_updated: 2026-11-30
 ---
 
 # Instance types
 
-> Every Cloud VM plan with its vCPUs, memory, root disk and included outbound data; how to choose between Standard and Performance; what's billed on top; and how to list plans with the CLI or API.
+> Every Cloud VM plan with its vCPUs, memory, root disk, network speed and included outbound data; how to choose between Standard and Performance; what's billed on top; and how to list plans with the CLI or API.
 
-An **instance type** (or **plan**) is a fixed size for a Cloud VM: how many vCPUs it gets, how much memory, how big its root disk is, and how much outbound data per month is included in the price. Plans come in two families, **Standard** and **Performance**, and you can move between them later by [resizing](/docs/infrastructure/cloud-vms/resize-a-vm).
+An **instance type** (or **plan**) is a fixed size for a Cloud VM: how many vCPUs it gets, how much memory, how big its root disk is, how fast its private network is, and how much outbound data per month is included in the price. Plans come in two families, **Standard** and **Performance**, and you can move between them later by [resizing](/docs/infrastructure/cloud-vms/resize-a-vm).
 
 ## Which family to choose
 
@@ -2654,28 +2654,34 @@ These are the plans offered on Cloud VMs. Some locations add other plans; the De
 
 **Standard**
 
-| Plan             | vCPU | Memory  | Root disk | Outbound data included per month |
-| ---------------- | ---- | ------- | --------- | -------------------------------- |
-| `std.1.c2.m8`    | 2    | 8 GiB   | 50 GB     | 2 TB                             |
-| `std.1.c4.m16`   | 4    | 16 GiB  | 100 GB    | 4 TB                             |
-| `std.1.c8.m32`   | 8    | 32 GiB  | 150 GB    | 6 TB                             |
-| `std.1.c16.m64`  | 16   | 64 GiB  | 200 GB    | 8 TB                             |
-| `std.1.c32.m128` | 32   | 128 GiB | 300 GB    | 12 TB                            |
-| `std.1.c64.m256` | 64   | 256 GiB | 400 GB    | 16 TB                            |
+| Plan             | vCPU | Memory  | Root disk | Private network | Outbound data included per month |
+| ---------------- | ---- | ------- | --------- | --------------- | -------------------------------- |
+| `std.1.c2.m8`    | 2    | 8 GiB   | 50 GB     | Up to 5 Gbps    | 2 TB                             |
+| `std.1.c4.m16`   | 4    | 16 GiB  | 100 GB    | Up to 10 Gbps   | 4 TB                             |
+| `std.1.c8.m32`   | 8    | 32 GiB  | 150 GB    | Up to 20 Gbps   | 6 TB                             |
+| `std.1.c16.m64`  | 16   | 64 GiB  | 200 GB    | Up to 25 Gbps   | 8 TB                             |
+| `std.1.c32.m128` | 32   | 128 GiB | 300 GB    | Up to 40 Gbps   | 12 TB                            |
+| `std.1.c64.m256` | 64   | 256 GiB | 400 GB    | Up to 40 Gbps   | 16 TB                            |
 
 **Performance**
 
-| Plan              | vCPU | Memory  | Root disk | Outbound data included per month |
-| ----------------- | ---- | ------- | --------- | -------------------------------- |
-| `perf.1.c1.m2`    | 1    | 2 GiB   | 50 GB     | 1 TB                             |
-| `perf.1.c2.m4`    | 2    | 4 GiB   | 50 GB     | 2 TB                             |
-| `perf.1.c4.m8`    | 4    | 8 GiB   | 80 GB     | 3 TB                             |
-| `perf.1.c8.m16`   | 8    | 16 GiB  | 120 GB    | 5 TB                             |
-| `perf.1.c16.m32`  | 16   | 32 GiB  | 160 GB    | 8 TB                             |
-| `perf.1.c32.m64`  | 32   | 64 GiB  | 240 GB    | 12 TB                            |
-| `perf.1.c64.m128` | 64   | 128 GiB | 320 GB    | 16 TB                            |
+| Plan              | vCPU | Memory  | Root disk | Private network | Outbound data included per month |
+| ----------------- | ---- | ------- | --------- | --------------- | -------------------------------- |
+| `perf.1.c1.m2`    | 1    | 2 GiB   | 50 GB     | Up to 2 Gbps    | 1 TB                             |
+| `perf.1.c2.m4`    | 2    | 4 GiB   | 50 GB     | Up to 5 Gbps    | 2 TB                             |
+| `perf.1.c4.m8`    | 4    | 8 GiB   | 80 GB     | Up to 10 Gbps   | 3 TB                             |
+| `perf.1.c8.m16`   | 8    | 16 GiB  | 120 GB    | Up to 20 Gbps   | 5 TB                             |
+| `perf.1.c16.m32`  | 16   | 32 GiB  | 160 GB    | Up to 25 Gbps   | 8 TB                             |
+| `perf.1.c32.m64`  | 32   | 64 GiB  | 240 GB    | Up to 40 Gbps   | 12 TB                            |
+| `perf.1.c64.m128` | 64   | 128 GiB | 320 GB    | Up to 40 Gbps   | 16 TB                            |
 
 Here 1 TB means 1,024 GB.
+
+### Network speed
+
+* **Private network** is traffic between your VMs in the same location, over a [VPC](/docs/network-security/vpc-ip-management). Its speed grows with the plan, from up to 2 Gbps to up to 40 Gbps, and private traffic is free. Use it for VM-to-VM, database and internal service traffic.
+* **Public network** is traffic to and from the internet. Every plan gets **100 Mbps** by default, whatever its size. If your workload needs more, [contact sales](mailto:sales@ibee.ai) to upgrade it.
+* "Up to" means a ceiling, not a guarantee. Your traffic can run below it when the network is busy.
 
 ### Reading a plan name
 
@@ -2723,6 +2729,8 @@ Each plan has `plan_id`, `cpu`, `ram_mb`, `disk_gb`, `hourly_price_minor` and `m
 | vCPU                   | 1 to 64 per VM                                           |
 | Memory                 | 2 GiB to 256 GiB per VM                                  |
 | Root disk              | 50 GB to 400 GB, set by the plan; can grow, never shrink |
+| Private network speed  | Up to 2 Gbps to up to 40 Gbps, set by the plan           |
+| Public network speed   | 100 Mbps by default; more on request to sales            |
 | Included outbound data | 1 TB to 16 TB per VM per month                           |
 | VMs per deploy         | Up to 5                                                  |
 
@@ -3353,7 +3361,7 @@ That field applies only to an automatically assigned IP. If the VM's IP is alrea
 title: Networking for VMs
 url: https://ibee.ai/docs/infrastructure/cloud-vms/networking-for-vms
 description: How a Cloud VM connects to the internet and to your other VMs. Public IP, Private + NAT and Private only; which ports the default firewall opens; Reserved IPs, VPCs, bandwidth and how to fix connection problems.
-last_updated: 2026-11-24
+last_updated: 2026-11-30
 ---
 
 # Networking for VMs
@@ -3469,12 +3477,15 @@ At your DNS provider, add an `A` record for your domain with the VM's public IP,
 
 ## Bandwidth
 
-|                                   | Value                                                                                                                       |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Inbound data                      | Free                                                                                                                        |
-| Outbound data included            | 1 TB to 16 TB per VM per month, depending on the plan. See [Instance types](/docs/infrastructure/cloud-vms/instance-types). |
-| Outbound data above the allowance | Charged per GB                                                                                                              |
-| Where to see usage                | **Monitoring → Network Traffic → Monthly outbound**                                                                         |
+|                                   | Value                                                                                                                                   |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Private network speed             | Up to 2 Gbps to up to 40 Gbps, depending on the plan. See [Network speed](/docs/infrastructure/cloud-vms/instance-types#network-speed). |
+| Private network traffic           | Free                                                                                                                                    |
+| Public network speed              | 100 Mbps by default on every plan. [Contact sales](mailto:sales@ibee.ai) for more.                                                      |
+| Inbound data                      | Free                                                                                                                                    |
+| Outbound data included            | 1 TB to 16 TB per VM per month, depending on the plan. See [Instance types](/docs/infrastructure/cloud-vms/instance-types).             |
+| Outbound data above the allowance | Charged per GB                                                                                                                          |
+| Where to see usage                | **Monitoring → Network Traffic → Monthly outbound**                                                                                     |
 
 ## Load balancing
 
@@ -7597,7 +7608,7 @@ Support tells you whether the limit can be raised for your organization.
 title: Block Storage
 url: https://ibee.ai/docs/infrastructure/block-storage
 description: IBEE Block Storage volumes are extra NVMe disks you attach to a Cloud VM or GPU VM. When to use them, sizes (10–2,000 GB), billing while detached, performance, and the create → attach → mount workflow.
-last_updated: 2026-10-29
+last_updated: 2026-11-30
 ---
 
 # Block Storage
@@ -7645,18 +7656,18 @@ Run the commands from the **Mount Instructions** tab inside the VM.
 
 ## Key facts and limits
 
-| Question                | Answer                                                                                                                                                                                     |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Size range              | 10 GB to 2,000 GB in the portal (the storage plan for the site sets the exact range)                                                                                                       |
-| Grow or shrink?         | Grow only. A volume can't be made smaller.                                                                                                                                                 |
-| Storage type            | **NVMe SSD**                                                                                                                                                                               |
-| Performance             | Up to 500 GB: **Standard**, about 5,000 shared IOPS and 125 MiB/s. Above 500 GB: **High Performance**, about 10,000 shared IOPS and 400 MiB/s. The portal shows the figures for your plan. |
-| Copies kept             | 2 replicas by default                                                                                                                                                                      |
-| Location                | A volume attaches only to VMs in its own location                                                                                                                                          |
-| VMs per volume          | 1 at a time                                                                                                                                                                                |
-| Formatted when created? | No. A new volume is a blank disk: you format it once inside the VM.                                                                                                                        |
-| Billed while detached?  | Yes. A volume is billed for its full size from creation until you delete it, attached or not.                                                                                              |
-| Deleted with the VM?    | No. Volumes stay when the VM they're attached to is deleted.                                                                                                                               |
+| Question                | Answer                                                                                                                                                                                                                                        |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Size range              | 10 GB to 2,000 GB in the portal (the storage plan for the site sets the exact range)                                                                                                                                                          |
+| Grow or shrink?         | Grow only. A volume can't be made smaller.                                                                                                                                                                                                    |
+| Storage type            | **NVMe SSD**                                                                                                                                                                                                                                  |
+| Performance             | Up to 500 GB: **Standard**, about 5,000 shared IOPS. Above 500 GB: **High Performance**, about 10,000 shared IOPS. The portal shows the figures for your plan. See [Performance tiers](/docs/infrastructure/block-storage/performance-tiers). |
+| Copies kept             | 2 replicas by default                                                                                                                                                                                                                         |
+| Location                | A volume attaches only to VMs in its own location                                                                                                                                                                                             |
+| VMs per volume          | 1 at a time                                                                                                                                                                                                                                   |
+| Formatted when created? | No. A new volume is a blank disk: you format it once inside the VM.                                                                                                                                                                           |
+| Billed while detached?  | Yes. A volume is billed for its full size from creation until you delete it, attached or not.                                                                                                                                                 |
+| Deleted with the VM?    | No. Volumes stay when the VM they're attached to is deleted.                                                                                                                                                                                  |
 
 IOPS means input/output operations per second: how many small reads and writes the disk handles each second. "Shared" means the figure is a ceiling, not a guarantee.
 
@@ -7678,6 +7689,7 @@ Volumes are billed per GB of provisioned size per month, from creation until del
 
 * [Create a volume](/docs/infrastructure/block-storage/create-a-volume): create, resize and delete
 * [Attach and detach a volume](/docs/infrastructure/block-storage/attach-and-detach-a-volume): attach, mount, unmount, detach
+* [Performance tiers](/docs/infrastructure/block-storage/performance-tiers): IOPS and price by size
 * [Cloud VMs](/docs/infrastructure/cloud-vms)
 * [Snapshots](/docs/tools/snapshots)
 * [Object Storage](/docs/infrastructure/object-storage)
@@ -7687,7 +7699,7 @@ Volumes are billed per GB of provisioned size per month, from creation until del
 title: Create a volume
 url: https://ibee.ai/docs/infrastructure/block-storage/create-a-volume
 description: Create an IBEE Block Storage volume — choose the site, size (10–2,000 GB) and name, see the price, then resize it (grow only) or delete it. Portal steps and the public API.
-last_updated: 2026-10-29
+last_updated: 2026-11-30
 ---
 
 # Create a volume
@@ -7730,12 +7742,12 @@ Under **Storage type**, select **NVMe SSD**.
 
 Under **Volume size**, click a row in the table, or enter a size in the **Custom** row (for example `750`). Each row shows the **Performance** tier, **IOPS**, **Throughput** and the monthly and hourly price. The range is **10 GB** to **2,000 GB** unless the storage plan for the site sets other values:
 
-| Size         | Tier                 | Typical profile                           |
-| ------------ | -------------------- | ----------------------------------------- |
-| Up to 500 GB | **Standard**         | About 5,000 shared IOPS, up to 125 MiB/s  |
-| Above 500 GB | **High Performance** | About 10,000 shared IOPS, up to 400 MiB/s |
+| Size         | Tier                 | IOPS                     |
+| ------------ | -------------------- | ------------------------ |
+| Up to 500 GB | **Standard**         | About 5,000 shared IOPS  |
+| Above 500 GB | **High Performance** | About 10,000 shared IOPS |
 
-The figures in the table come from your site's plan and take precedence over this summary.
+The figures in the table come from your site's plan and take precedence over this summary. See [Performance tiers](/docs/infrastructure/block-storage/performance-tiers) for IOPS and price by size.
 
 ### Name the volume
 
@@ -8103,6 +8115,46 @@ A data volume can be attached to several VMs at once as **shared raw block stora
 * [Block Storage overview](/docs/infrastructure/block-storage)
 * [Cloud VMs](/docs/infrastructure/cloud-vms)
 * [Snapshots](/docs/tools/snapshots)
+
+
+---
+title: Performance tiers
+url: https://ibee.ai/docs/infrastructure/block-storage/performance-tiers
+description: IOPS for IBEE Block Storage volumes by size — about 5,000 shared IOPS up to 500 GB and about 10,000 shared IOPS above 500 GB — and the monthly price of each size.
+last_updated: 2026-11-30
+---
+
+# Performance tiers
+
+> IOPS for IBEE Block Storage volumes by size — about 5,000 shared IOPS up to 500 GB and about 10,000 shared IOPS above 500 GB — and the monthly price of each size.
+
+IOPS come bundled with every Block Storage volume and are set for you from the volume's size. You don't choose them or pay extra for them.
+
+## IOPS by volume size
+
+| Volume size | IOPS   | Monthly price |
+| ----------- | ------ | ------------- |
+| 50 GB       | 5,000  | ₹350          |
+| 100 GB      | 5,000  | ₹700          |
+| 250 GB      | 5,000  | ₹1,750        |
+| 500 GB      | 5,000  | ₹3,500        |
+| 1 TB        | 10,000 | ₹7,000        |
+| 2 TB        | 10,000 | ₹14,000       |
+
+All sizes cost **₹7 per GB per month**, before GST.
+
+* **Up to 500 GB** is the **Standard** tier, with about 5,000 IOPS. **Above 500 GB** is the **High Performance** tier, with about 10,000 IOPS.
+* You can create any size from 10 GB to 2,000 GB, not only the sizes in the table.
+* To get more IOPS, [resize the volume](/docs/infrastructure/block-storage/create-a-volume#resize-a-volume) to more than 500 GB.
+* IOPS (input/output operations per second) is how many reads and writes the volume handles each second. The figures are **shared**: they're a ceiling, not a guarantee, so a volume can run below them when other volumes at the site are busy.
+
+The create page shows the IOPS and price for your site's plan. If they differ from this page, the portal is correct.
+
+## Related pages
+
+* [Create a volume](/docs/infrastructure/block-storage/create-a-volume)
+* [Block Storage](/docs/infrastructure/block-storage)
+* [Monitoring](/docs/infrastructure/cloud-vms/monitoring): see a VM's disk IOPS
 
 
 ---
@@ -17476,7 +17528,7 @@ The create answers straight away with an `operation_id`; poll it until it is `su
 * Secret Manager: `client.secret_manager` (`ibee.secretManager`) manages secret names, metadata, versions and app credentials. No method reads or writes a secret value. Values go through the Vault API at the workspace's `endpoint`, which `get_secret_manager_workspace()` returns.
 * Load balancers: `create_load_balancer` takes one full specification, with a `region_id` from `list_load_balancer_regions()`. `update_load_balancer(load_balancer_id, version=..., specification=...)` sends the whole specification again with the `version` you read. Create, update and delete return an operation; poll `get_load_balancer_operation` until `completed_at` is set. `get_load_balancer_metrics` and `get_load_balancer_metrics_history` read its metrics. See [Load Balancer](/docs/network-security/load-balancer).
 
-In Python, `AsyncIbee` has the same methods for `asyncio`. In TypeScript, add `.withRawResponse()` to a call to read the response headers too. The full method lists are in the [Python `reference.md`](https://github.com/devs-ibee/ibee-python/blob/main/src/ibee/reference.md) and the [TypeScript `reference.md`](https://github.com/devs-ibee/ibee-typescript/blob/main/reference.md).
+In Python, `AsyncIbee` has the same methods for `asyncio`. In TypeScript, add `.withRawResponse()` to a call to read the response headers too. The full method lists are in the [Python `reference.md`](https://github.com/IBEE/ibee-python/blob/main/src/ibee/reference.md) and the [TypeScript `reference.md`](https://github.com/IBEE/ibee-typescript/blob/main/reference.md).
 
 ## Errors
 
@@ -17577,7 +17629,7 @@ What's new:
 * **S3 keys:** revoke (`POST .../revoke`) keeps the record; delete removes it.
 * **Token checks:** the SDKs no longer compare the token's prefix with the environment. A token sent to the other environment gets `401 invalid_api_key`.
 
-The full lists are in the [Python CHANGELOG](https://github.com/devs-ibee/ibee-python/blob/main/CHANGELOG.md) and the [TypeScript CHANGELOG](https://github.com/devs-ibee/ibee-typescript/blob/main/CHANGELOG.md).
+The full lists are in the [Python CHANGELOG](https://github.com/IBEE/ibee-python/blob/main/CHANGELOG.md) and the [TypeScript CHANGELOG](https://github.com/IBEE/ibee-typescript/blob/main/CHANGELOG.md).
 
 ## Troubleshooting
 
@@ -17596,11 +17648,11 @@ The full lists are in the [Python CHANGELOG](https://github.com/devs-ibee/ibee-p
 
 ## Related pages
 
-#### [Python SDK on GitHub](https://github.com/devs-ibee/ibee-python)
+#### [Python SDK on GitHub](https://github.com/IBEE/ibee-python)
 
 #### [ibee on PyPI](https://pypi.org/project/ibee/)
 
-#### [TypeScript SDK on GitHub](https://github.com/devs-ibee/ibee-typescript)
+#### [TypeScript SDK on GitHub](https://github.com/IBEE/ibee-typescript)
 
 #### [ibee-sdk on npm](https://www.npmjs.com/package/ibee-sdk)
 
@@ -17686,7 +17738,7 @@ This reads only. You see the API's JSON answer: a `sites` list with each site's 
 * Every query parameter, header and request-body field is an option of the same name: `ssh_key_ids` is `--ssh-key-ids`. The contract's required fields are required options.
 * Booleans are `--name/--no-name`. Lists repeat the option (`--tags a --tags b`). Objects take JSON, and `@FILE` reads it from a file (`--rules @cors.json`).
 
-[`COMMANDS.md`](https://github.com/devs-ibee/ibee-cli/blob/main/COMMANDS.md) lists every command with its API operation, and `ibee COMMAND --help` shows each option.
+[`COMMANDS.md`](https://github.com/IBEE/ibee-cli/blob/main/COMMANDS.md) lists every command with its API operation, and `ibee COMMAND --help` shows each option.
 
 ## Create and delete a VM
 
@@ -17846,7 +17898,7 @@ What's new:
 * **VM create** no longer fills in CPU, memory, disk or OS from the plan and image: pass them, plus `--billing-interval`.
 * **The default output is JSON.**
 
-See the [CLI CHANGELOG](https://github.com/devs-ibee/ibee-cli/blob/main/CHANGELOG.md) for the full list.
+See the [CLI CHANGELOG](https://github.com/IBEE/ibee-cli/blob/main/CHANGELOG.md) for the full list.
 
 ## Troubleshooting
 
@@ -17870,21 +17922,21 @@ See the [CLI CHANGELOG](https://github.com/devs-ibee/ibee-cli/blob/main/CHANGELO
 * [Python SDK](/docs/api-reference/sdk-overview), the library the CLI is built on
 * [Asynchronous operations](/docs/api-reference/asynchronous-operations): what `ibee ops get` reports
 * [Examples](/docs/api-reference/examples): a `cli.sh` for every product
-* [`ibee-cli` on PyPI](https://pypi.org/project/ibee-cli/) and [on GitHub](https://github.com/devs-ibee/ibee-cli)
+* [`ibee-cli` on PyPI](https://pypi.org/project/ibee-cli/) and [on GitHub](https://github.com/IBEE/ibee-cli)
 
 
 ---
 title: Terraform
 url: https://ibee.ai/docs/api-reference/terraform
-description: Install the IBEE Terraform provider (devs-ibee/ibee 0.12.0), connect it to a workspace, create and destroy a VPC, and read its timeouts, retries and errors.
-last_updated: 2026-11-25
+description: Install the IBEE Terraform provider (ibee/ibee 0.12.1), connect it to a workspace, create and destroy a VPC, and read its timeouts, retries and errors.
+last_updated: 2026-11-30
 ---
 
 # Terraform
 
-> Install the IBEE Terraform provider (devs-ibee/ibee 0.12.0), connect it to a workspace, create and destroy a VPC, and read its timeouts, retries and errors.
+> Install the IBEE Terraform provider (ibee/ibee 0.12.1), connect it to a workspace, create and destroy a VPC, and read its timeouts, retries and errors.
 
-Terraform is a tool that creates, changes and deletes infrastructure from configuration files. You write what you want in `.tf` files, Terraform shows you a **plan** of the changes, and nothing happens until you **apply** it. The IBEE provider, `devs-ibee/ibee` version **0.11.0** on the [Terraform Registry](https://registry.terraform.io/providers/devs-ibee/ibee/latest), teaches Terraform to manage IBEE compute, networking, storage, Secret Manager, CDN and Container Registry. It is built on API contract 0.14.3.
+Terraform is a tool that creates, changes and deletes infrastructure from configuration files. You write what you want in `.tf` files, Terraform shows you a **plan** of the changes, and nothing happens until you **apply** it. The IBEE provider, `ibee/ibee` version **0.11.0** on the [Terraform Registry](https://registry.terraform.io/providers/ibee/ibee/latest), teaches Terraform to manage IBEE compute, networking, storage, Secret Manager, CDN and Container Registry. It is built on API contract 0.14.3.
 
 ## When to use Terraform
 
@@ -17930,7 +17982,7 @@ terraform {
   required_version = ">= 1.11.0"
   required_providers {
     ibee = {
-      source  = "devs-ibee/ibee"
+      source  = "ibee/ibee"
       version = "~> 0.12.0"
     }
   }
@@ -18008,7 +18060,7 @@ Every setting can come from the environment, so `provider "ibee" {}` is enough.
 | Secret Manager     | `ibee_secret_manager`, `ibee_secret_manager_secret`, `ibee_secret_manager_app_credential`                                                                                                                                                                                                                                         |
 | CDN                | `ibee_cdn_distribution`, `ibee_cdn_domain`, `ibee_cdn_website`                                                                                                                                                                                                                                                                    |
 
-Secret Manager isn't in the provider yet: manage it with the [IBEE API](/docs/tools/secret-manager/api) and Vault-compatible tools. The full list, with every argument, is in the [provider documentation](https://registry.terraform.io/providers/devs-ibee/ibee/latest/docs).
+Secret Manager isn't in the provider yet: manage it with the [IBEE API](/docs/tools/secret-manager/api) and Vault-compatible tools. The full list, with every argument, is in the [provider documentation](https://registry.terraform.io/providers/ibee/ibee/latest/docs).
 
 The provider manages infrastructure only, and it has no Terraform actions. One-off operations, such as starting or stopping a VM, taking a snapshot, restoring a backup or purging the CDN cache, belong in the [CLI](/docs/api-reference/cli) or the [SDKs](/docs/api-reference/sdk-overview). Files go through the S3 API and images through the registry.
 
@@ -18020,6 +18072,16 @@ The provider manages infrastructure only, and it has no Terraform actions. One-o
 The provider calls the API and relays its answer. A failed request shows the HTTP status, the server's code and message, and the request ID. Reads are retried on `429`, `502`, `503` and `504`, up to 3 times, waiting `Retry-After` or 250 ms doubling each time, at most 30 seconds. Writes are never retried, because after an error the write may already have been applied: check the resource, then run `terraform apply` again. Asynchronous work is checked every 2 seconds until `operation_timeout`.
 
 ## Upgrading
+
+**From `devs-ibee/ibee` to `ibee/ibee`.** From 0.12.1 the provider is published as `ibee/ibee`, because its repository moved to the IBEE organization on GitHub. Nothing else changed. Versions published as `devs-ibee/ibee` stay installable, but new versions come only as `ibee/ibee`. To switch:
+
+1. In `required_providers`, change `source = "devs-ibee/ibee"` to `source = "ibee/ibee"`.
+2. If you already have state, point it at the new name:
+
+   ```bash
+   terraform state replace-provider registry.terraform.io/devs-ibee/ibee registry.terraform.io/ibee/ibee
+   ```
+3. Run `terraform init -upgrade`. The next `terraform plan` shows no changes.
 
 **From 0.11 to 0.12** has no breaking changes; change `version` to `"~> 0.12.0"` and run `terraform init -upgrade`:
 
@@ -18063,7 +18125,7 @@ The provider calls the API and relays its answer. A failed request shows the HTT
 
 | You see                                                                       | What it means                                                                                                                | What to do                                                                                                                                                |
 | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `terraform init` can't find `devs-ibee/ibee`                                  | The `source` is mistyped, or the machine can't reach `registry.terraform.io`                                                 | Use `source = "devs-ibee/ibee"` and check your network or proxy.                                                                                          |
+| `terraform init` can't find `ibee/ibee`                                       | The `source` is mistyped, or the machine can't reach `registry.terraform.io`                                                 | Use `source = "ibee/ibee"` and check your network or proxy.                                                                                               |
 | `Missing IBEE API token` or `Missing workspace_id`                            | The environment variable isn't set in this shell                                                                             | Export `IBEE_TOKEN` and `IBEE_WORKSPACE_ID` again, then rerun.                                                                                            |
 | An error that names an `action` block                                         | The provider has no actions                                                                                                  | Remove the `action` block and use the CLI or SDKs for that operation: see [Upgrading](#upgrading).                                                        |
 | HTTP `401` `invalid_api_key`                                                  | `IBEE_TOKEN` is wrong, cut short, or from the other environment                                                              | Export the whole token again; set `IBEE_ENV=dev` only for an `ibee_dev_key_` token.                                                                       |
@@ -18079,9 +18141,9 @@ The provider calls the API and relays its answer. A failed request shows the HTT
 
 ## Related pages
 
-* [Provider documentation](https://registry.terraform.io/providers/devs-ibee/ibee/latest/docs) on the Terraform Registry
-* [Terraform examples](https://github.com/devs-ibee/examples/tree/main/terraform): a web app, a private network, a static site, and a private bucket
-* [Provider source](https://github.com/devs-ibee/terraform-provider-ibee) on GitHub
+* [Provider documentation](https://registry.terraform.io/providers/ibee/ibee/latest/docs) on the Terraform Registry
+* [Terraform examples](https://github.com/IBEE/examples/tree/main/terraform): a web app, a private network, a static site, and a private bucket
+* [Provider source](https://github.com/IBEE/terraform-provider-ibee) on GitHub
 * [Authentication](/docs/api-reference/authentication): tokens and permissions
 * [Asynchronous operations](/docs/api-reference/asynchronous-operations): what `operation_timeout` waits for
 
@@ -18097,16 +18159,16 @@ last_updated: 2026-11-25
 
 > Clone the IBEE examples repository and run short, working examples for every product with the Python SDK, TypeScript SDK, CLI, curl and Terraform.
 
-The [IBEE examples repository](https://github.com/devs-ibee/examples) is a set of short programs that each do one task with IBEE: usually create a resource, read it, and delete it. Every product has the same task three ways, a `main.py` (Python SDK), an `index.ts` (TypeScript SDK) and a `cli.sh` (CLI), so you can copy the version that matches your tools.
+The [IBEE examples repository](https://github.com/IBEE/examples) is a set of short programs that each do one task with IBEE: usually create a resource, read it, and delete it. Every product has the same task three ways, a `main.py` (Python SDK), an `index.ts` (TypeScript SDK) and a `cli.sh` (CLI), so you can copy the version that matches your tools.
 
 ## When to use the examples
 
-| You want to…                                                  | Start with                                                                          |
-| ------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| See a whole task working end to end, then copy it             | **The examples** (this page)                                                        |
-| Understand one request, its fields and its errors             | The endpoint's page in the API reference                                            |
-| Learn how tokens, errors, paging and asynchronous work behave | [API overview](/docs/api-reference/introduction)                                    |
-| Manage infrastructure as files                                | The [Terraform examples](https://github.com/devs-ibee/examples/tree/main/terraform) |
+| You want to…                                                  | Start with                                                                     |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| See a whole task working end to end, then copy it             | **The examples** (this page)                                                   |
+| Understand one request, its fields and its errors             | The endpoint's page in the API reference                                       |
+| Learn how tokens, errors, paging and asynchronous work behave | [API overview](/docs/api-reference/introduction)                               |
+| Manage infrastructure as files                                | The [Terraform examples](https://github.com/IBEE/examples/tree/main/terraform) |
 
 ## How it works
 
@@ -18114,7 +18176,7 @@ The [IBEE examples repository](https://github.com/devs-ibee/examples) is a set o
 2. Every example reads your token and workspace from `IBEE_TOKEN` and `IBEE_WORKSPACE_ID`.
 3. **getting-started** creates nothing: it checks your token and prints the site, plan and image IDs that the other examples need.
 4. The other examples create what they need and delete it at the end. VM examples check each operation every few seconds until it has finished (`get_compute_operation` in the SDKs, `ibee ops get` in the CLI versions).
-5. The examples use the 0.11.0 SDKs and CLI and Terraform provider 0.12.0, the versions the [SDK](/docs/api-reference/sdk-overview), [CLI](/docs/api-reference/cli) and [Terraform](/docs/api-reference/terraform) pages describe. `requirements.txt`, `package.json` and each `main.tf` pin them.
+5. The examples use the 0.11.0 SDKs and CLI and Terraform provider 0.12.1, the versions the [SDK](/docs/api-reference/sdk-overview), [CLI](/docs/api-reference/cli) and [Terraform](/docs/api-reference/terraform) pages describe. `requirements.txt`, `package.json` and each `main.tf` pin them.
 
 ## Before you begin
 
@@ -18128,7 +18190,7 @@ The [IBEE examples repository](https://github.com/devs-ibee/examples) is a set o
 ### Clone the repository and install the clients
 
 ```bash
-git clone https://github.com/devs-ibee/examples.git
+git clone https://github.com/IBEE/examples.git
 cd examples
 pip install -r requirements.txt   # ibee, ibee-cli and boto3
 npm install                       # ibee-sdk, tsx and TypeScript
@@ -18169,63 +18231,63 @@ This creates a cloud VM, waits for it, reads it and deletes it. `npx tsx cloud-v
 
 ## Compute
 
-#### [Getting started](https://github.com/devs-ibee/examples/tree/main/getting-started)
+#### [Getting started](https://github.com/IBEE/examples/tree/main/getting-started)
 
 Check your token and list sites, plans, and images. Nothing is created. Also in `curl`.
 
-#### [Cloud VMs](https://github.com/devs-ibee/examples/tree/main/cloud-vms)
+#### [Cloud VMs](https://github.com/IBEE/examples/tree/main/cloud-vms)
 
 Create a VM, wait for it, read it, and delete it.
 
-#### [GPU VMs](https://github.com/devs-ibee/examples/tree/main/gpu-vms)
+#### [GPU VMs](https://github.com/IBEE/examples/tree/main/gpu-vms)
 
 Create, read, and delete a GPU VM.
 
-#### [VM operations](https://github.com/devs-ibee/examples/tree/main/vm-operations)
+#### [VM operations](https://github.com/IBEE/examples/tree/main/vm-operations)
 
 Metrics, events, and a resize to more CPU and memory.
 
-#### [Snapshots and backups](https://github.com/devs-ibee/examples/tree/main/snapshots-and-backups)
+#### [Snapshots and backups](https://github.com/IBEE/examples/tree/main/snapshots-and-backups)
 
 Snapshot a VM's root disk, list snapshots and backup runs.
 
 ## Storage
 
-#### [Object Storage](https://github.com/devs-ibee/examples/tree/main/object-storage)
+#### [Object Storage](https://github.com/IBEE/examples/tree/main/object-storage)
 
 A private bucket, a bucket-scoped S3 key, and boto3.
 
-#### [Block Storage](https://github.com/devs-ibee/examples/tree/main/block-storage)
+#### [Block Storage](https://github.com/IBEE/examples/tree/main/block-storage)
 
 Create, attach, detach, and delete a volume.
 
-#### [Container Registry](https://github.com/devs-ibee/examples/tree/main/container-registry)
+#### [Container Registry](https://github.com/IBEE/examples/tree/main/container-registry)
 
 Build, push, and pull an image with Docker.
 
 ## Networking and security
 
-#### [VPC](https://github.com/devs-ibee/examples/tree/main/vpc)
+#### [VPC](https://github.com/IBEE/examples/tree/main/vpc)
 
 A private network with a subnet and an attached VM.
 
-#### [Reserved IPs](https://github.com/devs-ibee/examples/tree/main/reserved-ips)
+#### [Reserved IPs](https://github.com/IBEE/examples/tree/main/reserved-ips)
 
 Reserve, attach, detach, and release a public IP.
 
-#### [Firewalls](https://github.com/devs-ibee/examples/tree/main/firewalls)
+#### [Firewalls](https://github.com/IBEE/examples/tree/main/firewalls)
 
 A firewall group for HTTP and HTTPS attached to a VM.
 
-#### [Load Balancers](https://github.com/devs-ibee/examples/tree/main/load-balancers)
+#### [Load Balancers](https://github.com/IBEE/examples/tree/main/load-balancers)
 
 A regional HTTP load balancer in front of two VMs.
 
-#### [CDN](https://github.com/devs-ibee/examples/tree/main/cdn)
+#### [CDN](https://github.com/IBEE/examples/tree/main/cdn)
 
 Serve a public bucket with single-page-app routing and a cache purge.
 
-#### [Secret Manager](https://github.com/devs-ibee/examples/tree/main/secret-manager)
+#### [Secret Manager](https://github.com/IBEE/examples/tree/main/secret-manager)
 
 SDK, CLI and curl examples for secret entries and app credentials, and reading a value with bao and Python.
 
@@ -18235,19 +18297,19 @@ SDK, CLI and curl examples for secret entries and app credentials, and reading a
 
 Install the provider from the Registry and create a VPC.
 
-#### [Terraform examples](https://github.com/devs-ibee/examples/tree/main/terraform)
+#### [Terraform examples](https://github.com/IBEE/examples/tree/main/terraform)
 
 A load-balanced web app, a private network, a static site on the CDN, and a private bucket.
 
 ## Interfaces
 
-| Interface      | Install                                      | Version the examples use               | Reference                                        |
-| -------------- | -------------------------------------------- | -------------------------------------- | ------------------------------------------------ |
-| Python SDK     | `pip install ibee`                           | 0.11.x                                 | [SDKs](/docs/api-reference/sdk-overview)         |
-| TypeScript SDK | `npm install ibee-sdk`                       | 0.11.x                                 | [SDKs](/docs/api-reference/sdk-overview)         |
-| CLI            | `pip install ibee-cli`                       | 0.11.x                                 | [CLI](/docs/api-reference/cli)                   |
-| HTTP           | `curl` and `jq`                              | —                                      | [API overview](/docs/api-reference/introduction) |
-| Terraform      | `devs-ibee/ibee` from the Terraform Registry | 0.12.x (`~> 0.12.0` in each `main.tf`) | [Terraform](/docs/api-reference/terraform)       |
+| Interface      | Install                                 | Version the examples use               | Reference                                        |
+| -------------- | --------------------------------------- | -------------------------------------- | ------------------------------------------------ |
+| Python SDK     | `pip install ibee`                      | 0.11.x                                 | [SDKs](/docs/api-reference/sdk-overview)         |
+| TypeScript SDK | `npm install ibee-sdk`                  | 0.11.x                                 | [SDKs](/docs/api-reference/sdk-overview)         |
+| CLI            | `pip install ibee-cli`                  | 0.11.x                                 | [CLI](/docs/api-reference/cli)                   |
+| HTTP           | `curl` and `jq`                         | —                                      | [API overview](/docs/api-reference/introduction) |
+| Terraform      | `ibee/ibee` from the Terraform Registry | 0.12.x (`~> 0.12.0` in each `main.tf`) | [Terraform](/docs/api-reference/terraform)       |
 
 Virtual IPs, Bare Metal Servers, SSH keys, ISOs and Email Service are managed in the portal and have no public API yet, so they have no examples.
 
@@ -18262,7 +18324,7 @@ Virtual IPs, Bare Metal Servers, SSH keys, ISOs and Email Service are managed in
 | An example stopped before deleting what it created | An error or Ctrl+C interrupted it                           | Delete the leftover resource in the portal, or with the CLI (`ibee vms delete VM_ID --public-ip-action release --yes`). |
 | `npx tsx` asks to install `tsx`                    | `npm install` wasn't run in the repository folder           | Run `npm install` in `examples/` first.                                                                                 |
 
-[Open an issue](https://github.com/devs-ibee/examples/issues) for questions or requests.
+[Open an issue](https://github.com/IBEE/examples/issues) for questions or requests.
 
 ## Related pages
 
