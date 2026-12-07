@@ -117,8 +117,8 @@
 - [Rate limits](https://ibee.ai/docs/api-reference/rate-limits.md): What limits the IBEE API applies today, how to handle 429 and 503 answers safely, and the retry settings the SDKs, CLI and Terraform use (in seconds).
 - [Asynchronous operations](https://ibee.ai/docs/api-reference/asynchronous-operations.md): Which IBEE API writes return before they finish, how to poll them to a final state with curl, how long to wait, and what to do on a timeout.
 - [Lists and paging](https://ibee.ai/docs/api-reference/lists-and-paging.md): How every IBEE API list answers, which ones return pages, their default and maximum page sizes, and a curl loop that reads every page.
-- [SDKs](https://ibee.ai/docs/api-reference/sdk-overview.md): Install the IBEE Python and TypeScript SDKs (0.11.0), make a first call, create a VM, and handle errors and retries.
-- [CLI](https://ibee.ai/docs/api-reference/cli.md): Install the IBEE CLI (ibee 0.11.0), sign it in with an API token, run your first commands, follow VM operations, and read its errors and exit codes.
+- [SDKs](https://ibee.ai/docs/api-reference/sdk-overview.md): Install the IBEE Python and TypeScript SDKs (0.13.0), make a first call, create a VM, and handle errors and retries.
+- [CLI](https://ibee.ai/docs/api-reference/cli.md): Install the IBEE CLI (ibee 0.13.0), sign it in with an API token, run your first commands, follow VM operations, and read its errors and exit codes.
 - [Terraform](https://ibee.ai/docs/api-reference/terraform.md): Install the IBEE Terraform provider (ibee/ibee 0.15.0), connect it to a workspace, create and destroy a VPC, and read its timeouts, retries and errors.
 - [Examples](https://ibee.ai/docs/api-reference/examples.md): Clone the IBEE examples repository and run short, working examples for every product with the Python SDK, TypeScript SDK, CLI, curl and Terraform.
 - [Get Secret Manager status](https://ibee.ai/docs/api-reference/secret-manager/get-secret-manager-workspace.md)
