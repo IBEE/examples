@@ -7,6 +7,7 @@ Short, runnable examples for [IBEE](https://ibee.ai) cloud products with the Pyt
 | [Getting started](getting-started/) (also `curl`) | ✓ | ✓ | ✓ | |
 | [Cloud VMs](cloud-vms/) | ✓ | ✓ | ✓ | [web-app](terraform/web-app/) |
 | [GPU VMs](gpu-vms/) | ✓ | ✓ | ✓ | |
+| [VPU VMs](vpu-vms/) | ✓ | ✓ | ✓ | |
 | [VM operations](vm-operations/) | ✓ | ✓ | ✓ | [web-app](terraform/web-app/) |
 | [Snapshots and backups](snapshots-and-backups/) | ✓ | ✓ | ✓ | |
 | [Block Storage](block-storage/) | ✓ | ✓ | ✓ | |
@@ -16,8 +17,10 @@ Short, runnable examples for [IBEE](https://ibee.ai) cloud products with the Pyt
 | [Reserved IPs](reserved-ips/) | ✓ | ✓ | ✓ | |
 | [Firewalls](firewalls/) | ✓ | ✓ | ✓ | [web-app](terraform/web-app/) |
 | [Load Balancers](load-balancers/) | ✓ | ✓ | ✓ | [web-app](terraform/web-app/) |
+| [Kubernetes](kubernetes/) (also `curl`) | ✓ | ✓ | ✓ | |
 | [Secret Manager](secret-manager/) | ✓ | ✓ | ✓ | |
-| [Container Registry](container-registry/) | Docker | | | |
+| [Container Registry](container-registry/) (also Docker) | ✓ | ✓ | ✓ | |
+| [API tokens](api-tokens/) | ✓ | ✓ | ✓ | |
 
 Secret values never go through the IBEE API: `secret-manager/` also has `vault.sh` and
 `read_secret.py`, which read a secret over the Vault API at the workspace's address.

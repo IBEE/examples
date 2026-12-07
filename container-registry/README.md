@@ -13,3 +13,20 @@ bash push.sh
 ```
 
 On a server or in Kubernetes, log in to `registry.ibee.ai` with a **Pull only** token and use the image `registry.ibee.ai/<registry>/web:<tag>`.
+
+## With the SDKs and CLI
+
+`main.py`, `index.ts` and `cli.sh` create a registry with a random `example-…` name (registry names are global and never reused), wait until it is `ACTIVE`, create a one-day **Pull and push** access token for Docker, list the repositories, then revoke the token and delete the registry.
+
+```bash
+export IBEE_REGISTRY_SKU_CODE=...   # the storage plan's SKU, sent as billing_catalog.sku_code
+export IBEE_REGISTRY_NAME=...       # optional: a name of your own instead of example-…
+
+python3 main.py      # Python SDK
+npx tsx index.ts     # TypeScript SDK
+bash cli.sh          # ibee CLI
+```
+
+The access token's secret is returned once, by the create. The examples never print it; pipe it to `docker login --password-stdin` or your secret store. A registry must be empty before it can be deleted.
+
+Token scopes: `container-registry.read`, `container-registry.write`. The storage plan is billed monthly. Guide: [Container Registry](https://ibee.ai/docs/tools/container-registry).
