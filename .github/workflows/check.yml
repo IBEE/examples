@@ -9,22 +9,8 @@ permissions:
   contents: read
 
 jobs:
-  route-check:
-    if: (github.base_ref == 'main' || github.ref == 'refs/heads/main')
-    permissions: {}
-    uses: relayrunner/actions/.github/workflows/relay.yml@705d718b517db4734bc71c91dfde2d52f55d6a52 # v1
-    with:
-      blacksmith: auto
-      github: ubuntu-24.04
-
   check:
-    needs: route-check
-    if: >-
-      !cancelled() &&
-      (needs.route-check.result == 'success' || needs.route-check.result == 'skipped')
-    runs-on: >-
-      ${{ needs.route-check.result == 'skipped' && 'ubuntu-latest'
-        || needs.route-check.outputs.runner }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
