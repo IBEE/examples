@@ -1,6 +1,6 @@
 # Kubernetes
 
-Create a Managed Kubernetes cluster, add a node pool, let it autoscale, remove it, then delete the cluster with the VPC and NAT gateway it made. `api.sh` only reads, with `curl`.
+Create a Managed Kubernetes cluster, add a node pool, let it autoscale, remove it, then delete the cluster with everything it made (VPC, NAT gateway, load balancers and volumes). `api.sh` only reads, with `curl`.
 
 ```bash
 export IBEE_SITE_ID=...            # a site whose site_code is in: ibee kubernetes plans
