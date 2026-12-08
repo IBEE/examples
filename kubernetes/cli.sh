@@ -39,9 +39,11 @@ wait_op "$(ibee --json kubernetes node-pools resize "$CLUSTER_ID" "$POOL_ID" \
   --autoscaling '{"min_replicas": 1, "max_replicas": 2}' | jq -r .operation.id)"
 wait_op "$(ibee --json kubernetes node-pools delete "$CLUSTER_ID" "$POOL_ID" --yes | jq -r .operation.id)"
 
-# The preview lists what the cluster created. The delete removes only what you choose, and keeps
-# a chosen VPC or NAT gateway while something else uses it. Kept volumes stay billed in Block Storage.
-ibee --json kubernetes delete-preview "$CLUSTER_ID" | jq -c '{vpc: .vpc.id, nat_gateway: .nat_gateway.id, retained_volumes}'
-DELETED=$(ibee --json kubernetes delete "$CLUSTER_ID" --delete '{"vpc": true, "nat_gateway": true}' --yes)
+# The preview lists what the cluster created. The delete removes only what you choose: --load-balancer ID
+# and --volume ID (repeatable), --vpc, --nat-gateway, or --all for everything the cluster made. A chosen
+# VPC or NAT gateway is kept while something else uses it. Volumes you keep stay billed in Block Storage.
+ibee --json kubernetes delete-preview "$CLUSTER_ID" | jq -c '{vpc: .vpc.id, nat_gateway: .nat_gateway.id, load_balancers: [.load_balancers[]?.id], volumes: [.volumes[]?.id]}'
+# This example made the cluster only to show the API, so everything it made goes with it.
+DELETED=$(ibee --json kubernetes delete "$CLUSTER_ID" --all --yes)
 jq -r '"Deletion: \(.deletion.state)"' <<<"$DELETED"
 wait_op "$(jq -r .operation.id <<<"$DELETED")"

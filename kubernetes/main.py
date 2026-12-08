@@ -55,13 +55,17 @@ pool_id = added.operation.node_pool_id
 wait(k8s.update_kubernetes_node_pool(cluster.id, pool_id, autoscaling=KubernetesAutoscaling(min_replicas=1, max_replicas=2)))
 wait(k8s.delete_kubernetes_node_pool(cluster.id, pool_id))
 
-# The preview lists what the cluster created. The delete removes only what you choose, and keeps
-# a chosen VPC or NAT gateway while something else uses it. Kept volumes stay billed in Block Storage.
+# The preview lists what the cluster created. The delete removes only what you choose: name load
+# balancers and volumes by ID, or send {"all": True} for everything the cluster made. A chosen VPC or
+# NAT gateway is kept while something else uses it. Volumes you keep stay billed in Block Storage.
 preview = k8s.get_kubernetes_cluster_delete_preview(cluster.id)
 print(f"Created for the cluster: VPC {preview.vpc and preview.vpc.id}, NAT gateway {preview.nat_gateway and preview.nat_gateway.id}")
-for volume in preview.retained_volumes or []:
-    print(f"Kept after the delete (Retain policy): volume {volume.id} {volume.name or ''}")
+for lb in preview.load_balancers or []:
+    print(f"Load balancer {lb.id} {lb.name or ''} {lb.public_ip or ''}")
+for volume in preview.volumes or []:
+    print(f"Volume {volume.id} {volume.name or ''} {volume.size_gib or ''} GiB (claim {volume.claim or '-'})")
 
-deleted = k8s.delete_kubernetes_cluster(cluster.id, delete={"vpc": True, "nat_gateway": True})
+# This example made the cluster only to show the API, so everything it made goes with it.
+deleted = k8s.delete_kubernetes_cluster(cluster.id, delete={"all": True})
 print(f"Deletion: {deleted.deletion.state}")
 wait(deleted)

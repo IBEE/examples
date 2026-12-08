@@ -54,14 +54,19 @@ const node_pool_id = added.operation.node_pool_id!;
 await wait(await k8s.updateKubernetesNodePool({ cluster_id: cluster.id, node_pool_id, autoscaling: { min_replicas: 1, max_replicas: 2 } }));
 await wait(await k8s.deleteKubernetesNodePool({ cluster_id: cluster.id, node_pool_id }));
 
-// The preview lists what the cluster created. The delete removes only what you choose, and keeps
-// a chosen VPC or NAT gateway while something else uses it. Kept volumes stay billed in Block Storage.
+// The preview lists what the cluster created. The delete removes only what you choose: name load
+// balancers and volumes by ID, or send { all: true } for everything the cluster made. A chosen VPC or
+// NAT gateway is kept while something else uses it. Volumes you keep stay billed in Block Storage.
 const preview = await k8s.getKubernetesClusterDeletePreview({ cluster_id: cluster.id });
 console.log(`Created for the cluster: VPC ${preview.vpc?.id}, NAT gateway ${preview.nat_gateway?.id}`);
-for (const volume of preview.retained_volumes ?? []) {
-  console.log(`Kept after the delete (Retain policy): volume ${volume.id} ${volume.name ?? ""}`);
+for (const lb of preview.load_balancers ?? []) {
+  console.log(`Load balancer ${lb.id} ${lb.name ?? ""} ${lb.public_ip ?? ""}`);
+}
+for (const volume of preview.volumes ?? []) {
+  console.log(`Volume ${volume.id} ${volume.name ?? ""} ${volume.size_gib ?? ""} GiB (claim ${volume.claim ?? "-"})`);
 }
 
-const deleted = await k8s.deleteKubernetesCluster({ cluster_id: cluster.id, delete: { vpc: true, nat_gateway: true } });
+// This example made the cluster only to show the API, so everything it made goes with it.
+const deleted = await k8s.deleteKubernetesCluster({ cluster_id: cluster.id, delete: { all: true } });
 console.log(`Deletion: ${deleted.deletion.state}`);
 await wait(deleted);

@@ -36,7 +36,7 @@ pip install ibee ibee-cli boto3    # or: pip install -r requirements.txt
 npm install                        # ibee-sdk, tsx and TypeScript from package.json
 ```
 
-`requirements.txt` and `package.json` install the 0.13 clients, generated from public API contract 0.18.0. Terraform setups pin `ibee/ibee` to `~> 0.15.0`.
+`requirements.txt` and `package.json` install the 0.14 clients, generated from public API contract 0.20.0. Terraform setups pin `ibee/ibee` to `~> 0.16.0`.
 
 For Terraform, see [terraform/](terraform/).
 
