@@ -36,9 +36,22 @@
 - [Networking for VMs](https://ibee.ai/docs/infrastructure/cloud-vms/networking-for-vms.md): How a Cloud VM connects to the internet and to your other VMs. Public IP, Private + NAT and Private only; which ports the default firewall opens; Reserved IPs, VPCs, bandwidth and how to fix connection problems.
 - [Attach volumes](https://ibee.ai/docs/infrastructure/cloud-vms/attach-volumes.md): Add a Block Storage volume to a Cloud VM as an extra disk, format and mount it on Linux or Windows, keep it mounted after a reboot, and detach it safely.
 - [Monitoring](https://ibee.ai/docs/infrastructure/cloud-vms/monitoring.md): Read a Cloud VM's CPU, memory, disk and network charts on the Monitoring tab. Time ranges and sample intervals, what needs the guest agent, how to get the same data from the API, and what to do when a chart is empty.
-- [Manage clusters with the API](https://ibee.ai/docs/infrastructure/kubernetes/manage-clusters-with-the-api.md): Create a Managed Kubernetes cluster with the IBEE API, follow its operation, download its kubeconfig for kubectl, add and resize node pools, and delete the cluster with or without its VPC and NAT gateway.
-- [Deploy to Kubernetes from GitHub Actions](https://ibee.ai/docs/infrastructure/kubernetes/deploy-from-github-actions.md): Deploy to your IBEE Kubernetes cluster from GitHub Actions with a dedicated service account limited to one namespace. Create the service account, role binding and token, build a CI kubeconfig, store it as a GitHub secret, and run kubectl or Helm in a workflow.
+- [Managed Kubernetes](https://ibee.ai/docs/infrastructure/kubernetes.md): Run containers on IBEE Managed Kubernetes. IBEE runs the control plane (free on Standard, three replicas on high availability) and your workers are cloud VMs in your VPC. Kubernetes v1.37.1 with Cilium, load balancers, block storage volumes, per-person kubeconfigs, container registry integration and Optimize.
+- [Create a cluster](https://ibee.ai/docs/infrastructure/kubernetes/create-a-cluster.md): Create an IBEE Managed Kubernetes cluster in the portal. Choose a location, Kubernetes v1.37.1, the Standard or high availability tier, node pools with fixed or autoscaled worker counts, a NAT VPC, and optional container registries and Optimize, then connect with kubectl.
+- [Kubeconfigs and access](https://ibee.ai/docs/infrastructure/kubernetes/kubeconfigs-and-access.md): Connect kubectl to an IBEE Kubernetes cluster with a kubeconfig of your own. Generate an admin or read-only kubeconfig that expires after 1 to 365 days, choose who may generate them, revoke one in a minute or two, and see what revokes kubeconfigs automatically.
+- [Node pools](https://ibee.ai/docs/infrastructure/kubernetes/node-pools.md): Add, resize, autoscale and delete node pools in an IBEE Kubernetes cluster. A node pool is a group of worker VMs on one plan. Fixed counts, autoscaling between a minimum and maximum, limits, and how workers appear as cloud VMs.
+- [Expose apps with load balancers](https://ibee.ai/docs/infrastructure/kubernetes/load-balancers.md): Expose a Kubernetes Service on IBEE with type LoadBalancer. The cluster creates a regional IBEE load balancer with a public IPv4 address, TCP or UDP on up to 32 ports. Set the node count with ibee.ai/lb-nodes, restrict source addresses with loadBalancerSourceRanges, see what isn't supported, and fix a Service stuck on pending.
+- [Persistent volumes](https://ibee.ai/docs/infrastructure/kubernetes/persistent-volumes.md): Give pods in an IBEE Kubernetes cluster persistent storage. A PersistentVolumeClaim creates an IBEE Block Storage volume through the ibee-block or ibee-block-retain StorageClass. ReadWriteOnce, 1 to 10,000 GiB, 16 volumes per node, what happens on delete, temporary storage (emptyDir and generic ephemeral volumes), and what isn't supported yet.
 - [Pull private images in Kubernetes](https://ibee.ai/docs/infrastructure/kubernetes/pull-private-images.md): Let your IBEE Kubernetes cluster pull private images. Attach IBEE Container Registry so every namespace gets pull-only credentials that rotate on their own, or create an image pull secret by hand for other registries, and fix ImagePullBackOff errors.
+- [Deploy to Kubernetes from GitHub Actions](https://ibee.ai/docs/infrastructure/kubernetes/deploy-from-github-actions.md): Deploy to your IBEE Kubernetes cluster from GitHub Actions with a dedicated service account limited to one namespace. Create the service account, role binding and token, build a CI kubeconfig, store it as a GitHub secret, and run kubectl or Helm in a workflow.
+- [Optimize (Beta)](https://ibee.ai/docs/infrastructure/kubernetes/optimize.md): Right-size an IBEE Kubernetes cluster with Optimize. It compares the CPU and memory each workload requests with what it uses, then suggests requests and a node count that fit. Read-only, on high availability clusters. What it collects, when suggestions appear, and how to turn it off.
+- [Upgrade to high availability](https://ibee.ai/docs/infrastructure/kubernetes/upgrade-to-ha.md): Move an IBEE Kubernetes cluster from the Standard tier to high availability. The control plane grows from one replica to three on separate servers while the Kubernetes API stays up, no worker is replaced, and you can't switch back. Price, steps, and what changes.
+- [Delete a cluster](https://ibee.ai/docs/infrastructure/kubernetes/delete-a-cluster.md): Delete an IBEE Managed Kubernetes cluster, its control plane and worker nodes. Choose which of its load balancers, Block Storage volumes, VPC and NAT gateway go too; the rest stay and keep billing. Retry a delete that failed.
+- [Manage clusters with the API](https://ibee.ai/docs/infrastructure/kubernetes/manage-clusters-with-the-api.md): Create a Managed Kubernetes cluster with the IBEE API, follow its operation, generate a kubeconfig of your own for kubectl, add and resize node pools, and delete the cluster, choosing which of its load balancers, volumes, VPC and NAT gateway go too.
+- [What IBEE installs in your cluster](https://ibee.ai/docs/infrastructure/kubernetes/whats-installed.md): The components, namespaces, roles and policies IBEE adds to every Managed Kubernetes cluster - Cilium, CoreDNS, konnectivity, metrics-server, the Block Storage CSI driver, registry pull secrets and access roles - with versions, and which ones you must not change.
+- [Kubernetes pricing](https://ibee.ai/docs/infrastructure/kubernetes/pricing.md): What IBEE Managed Kubernetes costs. The Standard control plane is free and high availability is ₹5.47 per cluster-hour, excluding GST. Worker nodes, the NAT gateway, load balancers and volumes are billed as their own products. How hours are counted, worked examples, and what's free.
+- [Kubernetes limits](https://ibee.ai/docs/infrastructure/kubernetes/limits.md): Every limit of IBEE Managed Kubernetes in one place - names, versions, node pools, nodes, kubeconfigs, registries, load balancers, volumes and networking - plus features that aren't available yet and typical timings.
+- [Kubernetes troubleshooting](https://ibee.ai/docs/infrastructure/kubernetes/troubleshooting.md): Fix common problems with IBEE Managed Kubernetes - clusters stuck creating, waiting for capacity, kubectl that can't connect or is refused, pods pending, LoadBalancer Services stuck on pending, volumes that won't attach, and every API error code with what to do.
 - [Object Storage](https://ibee.ai/docs/infrastructure/object-storage.md): IBEE Object Storage is S3-compatible storage for files, media, backups and website assets. What it is, when to use it instead of block storage, where it runs, and how to start.
 - [Core Concepts](https://ibee.ai/docs/infrastructure/object-storage/core-concepts.md): How IBEE Object Storage works — buckets, objects, keys, folders, locations, the S3 endpoint, credentials and public access — with a glossary of every term.
 - [Upload Your First Object](https://ibee.ai/docs/infrastructure/object-storage/upload-your-first-object.md): A 10-minute quickstart for IBEE Object Storage — create a bucket, upload a file in the portal, create an S3 credential, upload and download with the AWS CLI, then clean up.
@@ -131,9 +144,9 @@
 - [Rate limits](https://ibee.ai/docs/api-reference/rate-limits.md): What limits the IBEE API applies today, how to handle 429 and 503 answers safely, and the retry settings the SDKs, CLI and Terraform use (in seconds).
 - [Asynchronous operations](https://ibee.ai/docs/api-reference/asynchronous-operations.md): Which IBEE API writes return before they finish, how to poll them to a final state with curl, how long to wait, and what to do on a timeout.
 - [Lists and paging](https://ibee.ai/docs/api-reference/lists-and-paging.md): How every IBEE API list answers, which ones return pages, their default and maximum page sizes, and a curl loop that reads every page.
-- [SDKs](https://ibee.ai/docs/api-reference/sdk-overview.md): Install the IBEE Python and TypeScript SDKs (0.13.0), make a first call, create a VM, and handle errors and retries.
-- [CLI](https://ibee.ai/docs/api-reference/cli.md): Install the IBEE CLI (ibee 0.13.0), sign it in with an API token, run your first commands, follow VM operations, and read its errors and exit codes.
-- [Terraform](https://ibee.ai/docs/api-reference/terraform.md): Install the IBEE Terraform provider (ibee/ibee 0.15.0), connect it to a workspace, create and destroy a VPC, and read its timeouts, retries and errors.
+- [SDKs](https://ibee.ai/docs/api-reference/sdk-overview.md): Install the IBEE Python and TypeScript SDKs (0.14.0), make a first call, create a VM, and handle errors and retries.
+- [CLI](https://ibee.ai/docs/api-reference/cli.md): Install the IBEE CLI (ibee 0.14.0), sign it in with an API token, run your first commands, follow VM operations, and read its errors and exit codes.
+- [Terraform](https://ibee.ai/docs/api-reference/terraform.md): Install the IBEE Terraform provider (ibee/ibee 0.16.0), connect it to a workspace, create and destroy a VPC, and read its timeouts, retries and errors.
 - [Examples](https://ibee.ai/docs/api-reference/examples.md): Clone the IBEE examples repository and run short, working examples for every product with the Python SDK, TypeScript SDK, CLI, curl and Terraform.
 - [Get Secret Manager status](https://ibee.ai/docs/api-reference/secret-manager/get-secret-manager-workspace.md)
 - [Enable Secret Manager](https://ibee.ai/docs/api-reference/secret-manager/enable-secret-manager-workspace.md)
@@ -389,11 +402,6 @@
 - [Get registry metrics](https://ibee.ai/docs/api-reference/container-registry/get-container-registry-metrics.md)
 - [Get the organization wallet](https://ibee.ai/docs/api-reference/billing/get-billing-wallet.md)
 - [Create a wallet top-up link](https://ibee.ai/docs/api-reference/billing/create-billing-topup.md)
-- [List API tokens](https://ibee.ai/docs/api-reference/api-tokens/list.md)
-- [Create an API token](https://ibee.ai/docs/api-reference/api-tokens/create.md)
-- [Get an API token](https://ibee.ai/docs/api-reference/api-tokens/get.md)
-- [Revoke an API token](https://ibee.ai/docs/api-reference/api-tokens/delete.md)
-- [List API token scopes](https://ibee.ai/docs/api-reference/api-tokens/list-scopes.md)
 - [List Kubernetes plans](https://ibee.ai/docs/api-reference/kubernetes/list-kubernetes-plans.md)
 - [List Kubernetes clusters](https://ibee.ai/docs/api-reference/kubernetes/list-kubernetes-clusters.md)
 - [Create a Kubernetes cluster](https://ibee.ai/docs/api-reference/kubernetes/create-kubernetes-cluster.md)
@@ -401,16 +409,34 @@
 - [Delete a Kubernetes cluster](https://ibee.ai/docs/api-reference/kubernetes/delete-kubernetes-cluster.md)
 - [Preview a Kubernetes cluster delete](https://ibee.ai/docs/api-reference/kubernetes/get-kubernetes-cluster-delete-preview.md)
 - [List a Kubernetes cluster's resources](https://ibee.ai/docs/api-reference/kubernetes/get-kubernetes-cluster-resources.md)
-- [Get a cluster's kubeconfig](https://ibee.ai/docs/api-reference/kubernetes/get-kubernetes-kubeconfig.md)
+- [Generate a kubeconfig](https://ibee.ai/docs/api-reference/kubernetes/get-kubernetes-kubeconfig.md)
 - [Add a node pool](https://ibee.ai/docs/api-reference/kubernetes/create-kubernetes-node-pool.md)
 - [Delete a node pool](https://ibee.ai/docs/api-reference/kubernetes/delete-kubernetes-node-pool.md)
 - [Resize a node pool](https://ibee.ai/docs/api-reference/kubernetes/update-kubernetes-node-pool.md)
+- [Get who may generate kubeconfigs](https://ibee.ai/docs/api-reference/kubernetes/get-kubernetes-cluster-access.md)
+- [Change who may generate kubeconfigs](https://ibee.ai/docs/api-reference/kubernetes/update-kubernetes-cluster-access.md)
+- [List kubeconfigs](https://ibee.ai/docs/api-reference/kubernetes/list-kubernetes-kubeconfigs.md)
+- [Revoke a kubeconfig](https://ibee.ai/docs/api-reference/kubernetes/revoke-kubernetes-kubeconfig.md)
+- [List a cluster's container registries](https://ibee.ai/docs/api-reference/kubernetes/list-kubernetes-cluster-registries.md)
+- [Attach container registries](https://ibee.ai/docs/api-reference/kubernetes/attach-kubernetes-cluster-registries.md)
+- [Detach a container registry](https://ibee.ai/docs/api-reference/kubernetes/detach-kubernetes-cluster-registry.md)
+- [Upgrade a cluster to HA](https://ibee.ai/docs/api-reference/kubernetes/upgrade-kubernetes-cluster-tier.md)
+- [Turn Optimize on](https://ibee.ai/docs/api-reference/kubernetes/enable-kubernetes-optimize.md)
+- [Turn Optimize off](https://ibee.ai/docs/api-reference/kubernetes/disable-kubernetes-optimize.md)
+- [Get Optimize suggestions](https://ibee.ai/docs/api-reference/kubernetes/get-kubernetes-optimization.md)
+- [Get a workload's usage](https://ibee.ai/docs/api-reference/kubernetes/get-kubernetes-workload-usage.md)
 - [Get a Kubernetes operation](https://ibee.ai/docs/api-reference/kubernetes/get-kubernetes-operation.md)
+- [List API tokens](https://ibee.ai/docs/api-reference/api-tokens/list.md)
+- [Create an API token](https://ibee.ai/docs/api-reference/api-tokens/create.md)
+- [Get an API token](https://ibee.ai/docs/api-reference/api-tokens/get.md)
+- [Revoke an API token](https://ibee.ai/docs/api-reference/api-tokens/delete.md)
+- [List API token scopes](https://ibee.ai/docs/api-reference/api-tokens/list-scopes.md)
 
 ## Changelog
 
 - [Changelog](https://ibee.ai/docs/changelog.md): Product updates, fixes, and security notices for IBEE Cloud — compute, GPU VMs, storage, networking, the API, and the CLI.
-- [December 7, 2026 (Terraform 0.15.0)](https://ibee.ai/docs/2026-12-07-terraform-0-15-0.md)
+- [December 8, 2026 (SDKs and CLI 0.14.0, Terraform 0.16.0)](https://ibee.ai/docs/2026-12-08-clients-0-14-0-terraform-0-16-0.md)
+- [December 7, 2026 (0.18.1)](https://ibee.ai/docs/2026-12-07-public-api-contract-0-18-1.md)
 - [December 4, 2026 (0.18.0)](https://ibee.ai/docs/2026-12-04-public-api-contract-0-18-0.md)
 - [December 3, 2026 (0.16.0)](https://ibee.ai/docs/2026-12-03-public-api-contract-0-16-0.md)
 - [December 2, 2026 (0.15.3)](https://ibee.ai/docs/2026-12-02-public-api-contract-0-15-3.md)
