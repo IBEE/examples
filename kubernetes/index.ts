@@ -2,7 +2,7 @@
 import { openSync, writeSync, closeSync } from "node:fs";
 import { Ibee } from "ibee-sdk";
 
-const ibee = new Ibee(); // reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+const ibee = new Ibee(); // reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 const k8s = ibee.kubernetes;
 const site_id = process.env.IBEE_SITE_ID!;
 const sku_code = process.env.IBEE_WORKER_PLAN_CODE!; // workers are cloud VMs: a plan's code at the site

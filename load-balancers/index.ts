@@ -1,7 +1,7 @@
 // Create a regional HTTP load balancer in front of two VMs, change it, and delete it.
 import { Ibee, type LoadBalancerSpec } from "ibee-sdk";
 
-const ibee = new Ibee(); // reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+const ibee = new Ibee(); // reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 const lbs = ibee.loadBalancers;
 const [region] = await lbs.listLoadBalancerRegions();
 

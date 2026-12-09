@@ -3,7 +3,7 @@
 
 Reads contract/ibee-cloud.yaml (the public API contract) and every api.sh file.
 A call's method comes from -X/--request, else POST when it sends data, else GET.
-Its path is the part after $API (or an api.ibee.ai/v1 or api.ibee.co.in/v1 URL),
+Its path is the part after $API (or an api.ibee.ai/v1 URL),
 without the query string; shell variables in the path stand for one segment.
 Standard library only. Exits 1 and lists the calls that are not in the contract.
 """
@@ -14,7 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = ROOT / "contract" / "ibee-cloud.yaml"
 METHODS = {"get", "put", "post", "patch", "delete", "head", "options"}
-API_PATH = re.compile(r"""(?:\$\{?API\}?|https://api\.ibee\.(?:ai|co\.in)/v1)(/[^"'\s?]*)""")
+API_PATH = re.compile(r"""(?:\$\{?API\}?|https://api\.ibee\.ai/v1)(/[^"'\s?]*)""")
 METHOD = re.compile(r"(?:-X|--request)\s*['\"]?([A-Za-z]+)")
 DATA = re.compile(r"(?:^|\s)(?:-d|--data(?:-raw|-binary|-urlencode)?|--json|-F|--form)(?:\s|=|$)")
 SHELL_VAR = re.compile(r"\$\{?\w+\}?")

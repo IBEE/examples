@@ -12,7 +12,7 @@ from ibee import (
     LoadBalancerTargetGroup,
 )
 
-client = Ibee()  # reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+client = Ibee()  # reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 lbs = client.load_balancers
 region = lbs.list_load_balancer_regions()[0]
 

@@ -6,7 +6,7 @@ import time
 
 from ibee import ContainerRegistryBillingCatalog, Ibee, NotFoundError
 
-client = Ibee()  # reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+client = Ibee()  # reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 cr = client.container_registry
 
 # Registry names are global and never reused, even after a delete, so the example adds a random suffix.

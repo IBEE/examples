@@ -1,7 +1,7 @@
 // Create a private bucket and an S3 access key for it, then delete both.
 import { Ibee } from "ibee-sdk";
 
-const ibee = new Ibee(); // reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+const ibee = new Ibee(); // reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 const storage = ibee.objectStorage;
 
 const bucket = await storage.createBucket({

@@ -1,7 +1,7 @@
 // Day-2 operations on a Cloud VM: metrics, events, and a resize.
 import { Ibee, type ComputeBillingSelection } from "ibee-sdk";
 
-const ibee = new Ibee(); // reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+const ibee = new Ibee(); // reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 const vm_id = process.env.IBEE_VM_ID!;
 
 /** Poll a VM operation until it finishes. */

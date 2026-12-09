@@ -1,7 +1,7 @@
 // Create a firewall group that allows HTTP and HTTPS, attach it to a VM, then remove it.
 import { Ibee } from "ibee-sdk";
 
-const ibee = new Ibee(); // reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+const ibee = new Ibee(); // reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 const fw = ibee.firewalls;
 const vm_id = process.env.IBEE_VM_ID!;
 

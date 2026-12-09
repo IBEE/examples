@@ -4,7 +4,7 @@ import os
 
 from ibee import Ibee
 
-client = Ibee()  # reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+client = Ibee()  # reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 storage = client.object_storage
 
 bucket = storage.create_bucket(name=os.environ["IBEE_BUCKET_NAME"], region=os.environ["IBEE_STORAGE_REGION"])

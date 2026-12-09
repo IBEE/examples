@@ -2,7 +2,7 @@
 import { randomBytes } from "node:crypto";
 import { Ibee, IbeeError } from "ibee-sdk";
 
-const ibee = new Ibee(); // reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+const ibee = new Ibee(); // reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 const cr = ibee.containerRegistry;
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

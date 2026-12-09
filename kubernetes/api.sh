@@ -2,7 +2,7 @@
 # Read Managed Kubernetes with curl: where it is sold, the clusters, and what a cluster's delete can remove.
 set -euo pipefail
 
-API="${IBEE_API_URL:-https://api.ibee.ai/v1}"   # https://api.ibee.co.in/v1 for development
+API="${IBEE_API_URL:-https://api.ibee.ai/v1}"
 auth=(-H "Authorization: Bearer $IBEE_TOKEN")
 ws="workspace_id=$IBEE_WORKSPACE_ID"
 

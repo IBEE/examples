@@ -1,7 +1,7 @@
 // Reserve a public IP, attach it to a VM, detach it, and release it.
 import { Ibee } from "ibee-sdk";
 
-const ibee = new Ibee(); // reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+const ibee = new Ibee(); // reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 const ips = ibee.reservedIps;
 
 const reserved = await ips.reserveIp({ site_id: process.env.IBEE_SITE_ID!, label: "example-web" });

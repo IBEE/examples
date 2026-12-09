@@ -5,7 +5,7 @@ import time
 
 from ibee import Ibee, KubernetesAutoscaling, KubernetesClusterCreateNetwork_Create, KubernetesNodePoolCreate
 
-client = Ibee()  # reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+client = Ibee()  # reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 k8s = client.kubernetes
 SITE_ID = os.environ["IBEE_SITE_ID"]
 PLAN_CODE = os.environ["IBEE_WORKER_PLAN_CODE"]  # workers are cloud VMs: a plan's code at the site

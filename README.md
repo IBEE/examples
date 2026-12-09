@@ -48,7 +48,6 @@ Create an API token under **API Tokens** in the [portal](https://portal.ibee.ai)
 |---|---|
 | `IBEE_TOKEN` | API token (`ibee_prod_key_...`) |
 | `IBEE_WORKSPACE_ID` | Workspace to work in |
-| `IBEE_ENV` | `dev` to use the development API with an `ibee_dev_key_...` token |
 
 Each example's README lists the other inputs it reads, such as `IBEE_SITE_ID` or `IBEE_VM_ID`. Run the [getting-started](getting-started/) example first to find site, plan and image IDs.
 

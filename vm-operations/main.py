@@ -5,7 +5,7 @@ import time
 
 from ibee import Ibee
 
-client = Ibee()  # reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+client = Ibee()  # reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 vms = client.cloud_vms
 VM_ID = os.environ["IBEE_VM_ID"]
 
