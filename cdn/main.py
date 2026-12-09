@@ -4,7 +4,7 @@ import os
 
 from ibee import Ibee
 
-client = Ibee()  # reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+client = Ibee()  # reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 
 distribution = client.cdn.create_cdn_distribution(
     name="example-site",

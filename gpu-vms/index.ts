@@ -1,7 +1,7 @@
 // Create a GPU VM, read it, and delete it.
 import { Ibee, type ComputeBillingSelection } from "ibee-sdk";
 
-const ibee = new Ibee(); // reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+const ibee = new Ibee(); // reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 const site_id = process.env.IBEE_SITE_ID!;
 
 /** Poll a VM operation until it finishes. */

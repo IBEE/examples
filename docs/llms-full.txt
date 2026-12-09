@@ -14051,7 +14051,7 @@ An API token can manage platform API tokens, the same way an Owner or Admin does
 ```bash
 export IBEE_TOKEN="ibee_prod_key_xxxxxxxxxxxx.xxxxxxxx"   # a token with api-tokens.read / api-tokens.write
 export IBEE_WORKSPACE_ID="907479"
-API=https://api.ibee.ai/v1                                # development: https://api.ibee.co.in/v1
+API=https://api.ibee.ai/v1
 ```
 
 ## Scopes
@@ -14351,7 +14351,7 @@ for (const token of items) console.log(token.id, token.name, token.status);
 await ibee.apiTokens.delete({ token_id: created.id });
 ```
 
-Set `IBEE_ENV=dev` to use the development API. See [SDKs](/docs/api-reference/sdk-overview) to install them.
+See [SDKs](/docs/api-reference/sdk-overview) to install them.
 
 ## CLI
 
@@ -14364,7 +14364,7 @@ ibee api-tokens get cred_7f3a9c2e
 ibee api-tokens delete cred_7f3a9c2e --yes
 ```
 
-Repeat `--scopes` and `--workspace-ids` once per value. The CLI reads `IBEE_TOKEN` and `IBEE_WORKSPACE_ID`; add `--dev` (or set `IBEE_ENV=dev`) for the development API. For machine-readable output, put `--json` right after `ibee`, for example `ibee --json api-tokens create ...`. `delete` asks for confirmation unless you pass `--yes`. See [CLI](/docs/api-reference/cli).
+Repeat `--scopes` and `--workspace-ids` once per value. The CLI reads `IBEE_TOKEN` and `IBEE_WORKSPACE_ID`. For machine-readable output, put `--json` right after `ibee`, for example `ibee --json api-tokens create ...`. `delete` asks for confirmation unless you pass `--yes`. See [CLI](/docs/api-reference/cli).
 
 ## Terraform
 
@@ -18739,7 +18739,6 @@ If you get an error code instead, find it in [Troubleshooting](#troubleshooting)
 | Environment | Base URL                    | Token starts with |
 | ----------- | --------------------------- | ----------------- |
 | Production  | `https://api.ibee.ai/v1`    | `ibee_prod_key_`  |
-| Development | `https://api.ibee.co.in/v1` | `ibee_dev_key_`   |
 
 A token works only on the environment that issued it. Every path in the reference is relative to the base URL, so `GET /compute/sites` means `GET https://api.ibee.ai/v1/compute/sites`.
 
@@ -18936,7 +18935,7 @@ The most common problems with a first call, most frequent first:
 
 | You see                              | What it means                                                                                                  | What to do                                                                                                    |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `401` `invalid_api_key`              | The token is missing, mistyped, or from the other environment (an `ibee_dev_key_` token sent to `api.ibee.ai`) | Send `Authorization: Bearer <token>` with the whole token. Use the base URL that matches the token.           |
+| `401` `invalid_api_key`              | The token is missing, mistyped, revoked or expired | Send `Authorization: Bearer <token>` with the whole token.           |
 | `400` `workspace_id_required`        | The URL has no `workspace_id`                                                                                  | Add `?workspace_id=YOUR_WORKSPACE_ID`. Quote the URL in your shell so `?` and `&` survive.                    |
 | `400` `invalid_workspace_id`         | `workspace_id` is empty or appears twice                                                                       | Send it once, as a positive whole number.                                                                     |
 | `403` `insufficient_scope`           | The token lacks the permission named in `required_scope`                                                       | Create a token with that permission. See [scopes](/docs/api-reference/authentication#permissions-and-scopes). |
@@ -19052,7 +19051,7 @@ curl "https://api.ibee.ai/v1/compute/sites?workspace_id=$IBEE_WORKSPACE_ID" \
 
 This call needs the **Virtual Machines → Read** permission (`vm.read`). A `200 OK` with a `sites` list means the token works.
 
-Tokens look like `ibee_prod_key_<id>.<secret>`. A production token starts with `ibee_prod_key_` and works only at `https://api.ibee.ai/v1`; a development token starts with `ibee_dev_key_` and works only at `https://api.ibee.co.in/v1`. Sent to the other environment, either one is refused with `401 invalid_api_key`.
+Tokens look like `ibee_prod_key_<id>.<secret>`. Tokens work at `https://api.ibee.ai/v1`. A token that IBEE doesn't recognise is refused with `401 invalid_api_key`.
 
 The SDKs, CLI and Terraform read the token from an environment variable, so it stays out of your code:
 
@@ -19749,12 +19748,11 @@ Pass settings to the client, or set them in the environment. The first match win
 | ------------------- | -------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------- |
 | Token               | `Ibee(token=...)`                                  | `new Ibee({ token })`                                | `IBEE_API_TOKEN`, then `IBEE_TOKEN`                                       |
 | Workspace           | `workspace_id=...` (a call can still pass its own) | `workspaceId` (a call can still pass `workspace_id`) | `IBEE_WORKSPACE_ID`                                                       |
-| Environment         | `environment=IbeeEnvironment.DEVELOPMENT`          | `environment: "dev"`                                 | `IBEE_ENV=dev`                                                            |
 | Base URL            | `base_url=...`                                     | `baseUrl`                                            | Python: `IBEE_BASE_URL`, then `IBEE_ENDPOINT`. TypeScript: `IBEE_API_URL` |
 | Timeout per request | `timeout=` (default 60 seconds)                    | `timeoutInSeconds` (default 60 seconds)              | —                                                                         |
 | Retries             | `max_retries=` (default 2)                         | `maxRetries` (default 2)                             | —                                                                         |
 
-The default is production, `https://api.ibee.ai/v1`. Use the development environment only with an `ibee_dev_key_…` token. A base URL must use `https` (`http` only for `localhost`).
+The API is `https://api.ibee.ai/v1`. A base URL must use `https` (`http` only for `localhost`).
 
 ## Create a VM
 
@@ -19971,7 +19969,7 @@ The full lists are in the [Python CHANGELOG](https://github.com/IBEE/ibee-python
 | You see                                                                                                                           | What it means                                                           | What to do                                                                                        |
 | --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | `No API token: pass token= or set IBEE_API_TOKEN.` (Python) or ``No API token: pass `token` or set IBEE_API_TOKEN.`` (TypeScript) | No token in the arguments or the environment                            | Set `IBEE_API_TOKEN`, or pass `token`.                                                            |
-| `401` `invalid_api_key`                                                                                                           | The token is mistyped, cut short, unknown, or for the other environment | Copy the whole token again; use the development environment only with an `ibee_dev_key_` token.   |
+| `401` `invalid_api_key`                                                                                                           | The token is mistyped, cut short, unknown, or for the other environment | Copy the whole token again.   |
 | `403` `key_expired` or `key_revoked`                                                                                              | The token expired or was revoked                                        | Create a new token.                                                                               |
 | `403` `insufficient_scope`                                                                                                        | The token lacks the permission in `required_scope`                      | Create a token with that permission.                                                              |
 | `400` `workspace_id_required`                                                                                                     | No workspace on the client or the call                                  | Set `IBEE_WORKSPACE_ID` or pass `workspace_id`.                                                   |
@@ -20139,7 +20137,6 @@ Global options go before the command.
 | ------------------- | ------------------------------------- | -------------------------------------------------------- |
 | `--token`           | `IBEE_TOKEN` (or `IBEE_API_TOKEN`)    | API token                                                |
 | `--workspace`, `-w` | `IBEE_WORKSPACE_ID`                   | Workspace ID                                             |
-| `--dev`             | `IBEE_ENV=dev`                        | Use the development API with an `ibee_dev_key_...` token |
 | `--base-url`        | `IBEE_BASE_URL`, then `IBEE_ENDPOINT` | Custom API endpoint                                      |
 | `-o`, `--output`    | `IBEE_OUTPUT`                         | `json` (default), `yaml`, `table`, or `id`               |
 | `--json`            |                                       | Same as `-o json`                                        |
@@ -20261,7 +20258,7 @@ See the [CLI CHANGELOG](https://github.com/IBEE/ibee-cli/blob/main/CHANGELOG.md)
 | `billing_catalog is required: pass --billing-interval HOURLY\|MONTHLY ...`     | VM create needs a billing term                                    | Add `--billing-interval HOURLY`.                                                                                          |
 | `No API token. Set IBEE_TOKEN (or pass --token).` (exit 2)                     | No token was given                                                | Set `IBEE_TOKEN`. Create tokens under **Organization → API Tokens**.                                                      |
 | `No workspace. Set IBEE_WORKSPACE_ID (or pass --workspace).` (exit 2)          | No workspace was given                                            | Set `IBEE_WORKSPACE_ID`.                                                                                                  |
-| `Error: HTTP 401`, `code: invalid_api_key` (exit 11)                           | The token is wrong, cut short or from the other environment       | Copy the whole token; use `--dev` only with an `ibee_dev_key_` token.                                                     |
+| `Error: HTTP 401`, `code: invalid_api_key` (exit 11)                           | The token is wrong, cut short or from the other environment       | Copy the whole token again.                                                     |
 | `Error: HTTP 403`, `code: insufficient_scope` (exit 13)                        | The token lacks the permission in `required_scope`                | Create a token with that permission.                                                                                      |
 | `Error: HTTP 402`, `code: billing_denied` (exit 12)                            | Billing refused a billable create                                 | Read `reason`; see [Billing refusals](/docs/api-reference/introduction#billing-refusals).                                 |
 | `Error: HTTP 409`, `code: VM_COMMITTED` (exit 15)                              | The VM is on a Monthly commitment                                 | Wait until the commitment ends.                                                                                           |
@@ -20321,7 +20318,7 @@ export IBEE_TOKEN="ibee_prod_key_xxxxxxxxxxxx"
 export IBEE_WORKSPACE_ID="907479"
 ```
 
-Production is the default. Set `IBEE_ENV=dev` with a development token to use the development API. Keep the token out of `.tf` files and source control.
+Keep the token out of `.tf` files and source control.
 
 ### Write a configuration
 
@@ -20393,7 +20390,7 @@ Every setting can come from the environment, so `provider "ibee" {}` is enough.
 | ------------------- | ------------------------------------------------------ | ------------------------ | -------------------------------------------------------------------- |
 | `token`             | `IBEE_TOKEN`                                           | —                        | Required, here or in the environment                                 |
 | `workspace_id`      | `IBEE_WORKSPACE_ID`                                    | —                        | Required, here or in the environment; sent with every request        |
-| `endpoint`          | `IBEE_ENDPOINT`, then `IBEE_BASE_URL`, then `IBEE_ENV` | `https://api.ibee.ai/v1` | `https` only (`IBEE_ENV=dev` uses `https://api.ibee.co.in/v1`)       |
+| `endpoint`          | `IBEE_ENDPOINT`, then `IBEE_BASE_URL` | `https://api.ibee.ai/v1` | `https` only       |
 | `request_timeout`   | —                                                      | `90s`                    | Time for each HTTP request, as a duration such as `90s`              |
 | `operation_timeout` | —                                                      | `20m`                    | How long to wait for asynchronous creates and deletes, such as `45m` |
 
@@ -20483,7 +20480,7 @@ The provider calls the API and relays its answer. A failed request shows the HTT
 | `terraform init` can't find `ibee/ibee`                                       | The `source` is mistyped, or the machine can't reach `registry.terraform.io`                                                 | Use `source = "ibee/ibee"` and check your network or proxy.                                                                                               |
 | `Missing IBEE API token` or `Missing workspace_id`                            | The environment variable isn't set in this shell                                                                             | Export `IBEE_TOKEN` and `IBEE_WORKSPACE_ID` again, then rerun.                                                                                            |
 | An error that names an `action` block                                         | The provider has no actions                                                                                                  | Remove the `action` block and use the CLI or SDKs for that operation: see [Upgrading](#upgrading).                                                        |
-| HTTP `401` `invalid_api_key`                                                  | `IBEE_TOKEN` is wrong, cut short, or from the other environment                                                              | Export the whole token again; set `IBEE_ENV=dev` only for an `ibee_dev_key_` token.                                                                       |
+| HTTP `401` `invalid_api_key`                                                  | `IBEE_TOKEN` is wrong, cut short, or from the other environment                                                              | Export the whole token again.                                                                       |
 | HTTP `403` `insufficient_scope`                                               | The token lacks a permission a resource needs                                                                                | Create a token with the permission in `required_scope`.                                                                                                   |
 | HTTP `403` `workspace_not_allowed`                                            | The token is limited to other workspaces                                                                                     | Use a token for `IBEE_WORKSPACE_ID`'s workspace.                                                                                                          |
 | HTTP `402` `billing_denied`                                                   | Billing refused a billable create                                                                                            | See [Billing refusals](/docs/api-reference/introduction#billing-refusals).                                                                                |
@@ -20558,7 +20555,6 @@ export IBEE_TOKEN="ibee_prod_key_xxxxxxxxxxxx"
 export IBEE_WORKSPACE_ID="907479"
 ```
 
-Set `IBEE_ENV=dev` as well only if you use a development token (`ibee_dev_key_…`).
 
 ### Run getting-started
 
@@ -20673,7 +20669,7 @@ Virtual IPs, Bare Metal Servers, SSH keys, ISOs and Email Service are managed in
 | You see                                            | What it means                                               | What to do                                                                                                              |
 | -------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
 | `KeyError: 'IBEE_SITE_ID'` or an empty `--site-id` | The example needs IDs from getting-started                  | Run getting-started and export `IBEE_SITE_ID`, `IBEE_PLAN_ID` and `IBEE_TEMPLATE_ID`.                                   |
-| `401` `invalid_api_key`                            | The token is wrong, cut short, or for the other environment | Export the whole token; set `IBEE_ENV=dev` only for a development token.                                                |
+| `401` `invalid_api_key`                            | The token is wrong, cut short, or for the other environment | Export the whole token again.                                                |
 | `403` `insufficient_scope`                         | The token lacks a scope the example's README lists          | Create a token with those permissions.                                                                                  |
 | `402` `billing_denied`                             | Billing refused the create                                  | Add credit; see [Billing refusals](/docs/api-reference/introduction#billing-refusals).                                  |
 | An example stopped before deleting what it created | An error or Ctrl+C interrupted it                           | Delete the leftover resource in the portal, or with the CLI (`ibee vms delete VM_ID --public-ip-action release --yes`). |
@@ -20711,12 +20707,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/get-secret-manager-
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -21112,12 +21107,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/enable-secret-manag
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -21562,12 +21556,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/check-secret-manage
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -21913,12 +21906,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/get-secret-manager-
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -22291,12 +22283,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/list-secret-manager
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -22630,12 +22621,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/list-secret-manager
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -22971,12 +22961,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/search-secret-manag
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -23316,12 +23305,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/get-secret-manager-
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -23679,12 +23667,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/update-secret-manag
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -24069,12 +24056,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/delete-secret-manag
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -24446,12 +24432,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/get-secret-manager-
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -24809,12 +24794,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/delete-secret-manag
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -25218,12 +25202,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/undelete-secret-man
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -25627,12 +25610,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/destroy-secret-mana
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -26033,12 +26015,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/list-secret-manager
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -26375,12 +26356,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/create-secret-manag
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -26792,12 +26772,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/get-secret-manager-
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -27152,12 +27131,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/revoke-secret-manag
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -27529,12 +27507,11 @@ Reference: https://ibee.ai/docs/api-reference/secret-manager/issue-secret-manage
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -27904,12 +27881,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/list-buckets
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -28285,12 +28261,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/create-bucket
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -28762,12 +28737,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/get-bucket
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -29145,12 +29119,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/delete-bucket
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -29542,12 +29515,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/update-bucket
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -30001,12 +29973,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/get-bucket-lifecycl
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -30382,12 +30353,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/set-bucket-lifecycl
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -30821,12 +30791,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/delete-bucket-lifec
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -31216,12 +31185,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/get-bucket-cors
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -31601,12 +31569,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/set-bucket-cors
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -32062,12 +32029,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/delete-bucket-cors
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -32457,12 +32423,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/get-bucket-object-l
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -32836,12 +32801,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/set-bucket-object-l
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -33286,12 +33250,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/get-bucket-notifica
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -33675,12 +33638,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/set-bucket-notifica
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -34123,12 +34085,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/delete-bucket-notif
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -34518,12 +34479,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/get-bucket-custom-d
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -34902,12 +34862,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/add-bucket-custom-d
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -35362,12 +35321,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/remove-bucket-custo
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -35776,12 +35734,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/get-bucket-metrics
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -36200,12 +36157,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/create-object-uploa
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -36645,12 +36601,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/create-object-downl
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -37080,12 +37035,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/get-object-metadata
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -37474,12 +37428,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/list-s-3-credential
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -37838,12 +37791,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/create-s-3-credenti
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -38297,12 +38249,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/get-s-3-credential
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -38669,12 +38620,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/delete-s-3-credenti
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -39081,12 +39031,11 @@ Reference: https://ibee.ai/docs/api-reference/object-storage/revoke-s-3-credenti
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -39479,12 +39428,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/list-networking-sites
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -39834,12 +39782,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/list-vpcs
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -40234,12 +40181,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/create-vpc
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -40843,12 +40789,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/get-vpc
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -41359,12 +41304,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/delete-vpc
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -41775,12 +41719,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/update-vpc
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -42391,12 +42334,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/list-vpc-subnets
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -42790,12 +42732,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/create-vpc-subnet
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -43279,12 +43220,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/get-vpc-subnet
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -43670,12 +43610,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/delete-vpc-subnet
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -44085,12 +44024,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/list-vpc-nodes
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -44472,12 +44410,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/attach-vpc-node
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -44970,12 +44907,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/detach-vpc-node
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -45369,12 +45305,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/list-nat-gateways
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -45762,12 +45697,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/create-nat-gateway
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -46285,12 +46219,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/delete-nat-gateway
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -46747,12 +46680,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/update-nat-gateway-public-ip
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -47223,12 +47155,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/list-nat-port-forwarding-rule
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -47638,12 +47569,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/create-nat-port-forwarding-ru
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -48165,12 +48095,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/delete-nat-port-forwarding-ru
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -48569,12 +48498,11 @@ Reference: https://ibee.ai/docs/api-reference/vpcs/update-nat-port-forwarding-ru
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -49082,12 +49010,11 @@ Reference: https://ibee.ai/docs/api-reference/reserved-ips/list-reserved-ips
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -49463,12 +49390,11 @@ Reference: https://ibee.ai/docs/api-reference/reserved-ips/reserve-ip
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -49947,12 +49873,11 @@ Reference: https://ibee.ai/docs/api-reference/reserved-ips/convert-reserved-ip
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -50419,12 +50344,11 @@ Reference: https://ibee.ai/docs/api-reference/reserved-ips/get-reserved-ip
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -50810,12 +50734,11 @@ Reference: https://ibee.ai/docs/api-reference/reserved-ips/release-reserved-ip
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -51226,12 +51149,11 @@ Reference: https://ibee.ai/docs/api-reference/reserved-ips/update-reserved-ip
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -51703,12 +51625,11 @@ Reference: https://ibee.ai/docs/api-reference/reserved-ips/attach-reserved-ip
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -52189,12 +52110,11 @@ Reference: https://ibee.ai/docs/api-reference/reserved-ips/attach-reserved-ip-di
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -52656,12 +52576,11 @@ Reference: https://ibee.ai/docs/api-reference/reserved-ips/detach-reserved-ip
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -53084,12 +53003,11 @@ Reference: https://ibee.ai/docs/api-reference/reserved-ips/move-reserved-ip
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -53567,12 +53485,11 @@ Reference: https://ibee.ai/docs/api-reference/firewalls/list-firewall-groups
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -53979,12 +53896,11 @@ Reference: https://ibee.ai/docs/api-reference/firewalls/create-firewall-group
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -54477,12 +54393,11 @@ Reference: https://ibee.ai/docs/api-reference/firewalls/get-firewall-group
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -54898,12 +54813,11 @@ Reference: https://ibee.ai/docs/api-reference/firewalls/delete-firewall-group
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -55314,12 +55228,11 @@ Reference: https://ibee.ai/docs/api-reference/firewalls/create-firewall-rule
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -55829,12 +55742,11 @@ Reference: https://ibee.ai/docs/api-reference/firewalls/delete-firewall-rule
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -56286,12 +56198,11 @@ Reference: https://ibee.ai/docs/api-reference/firewalls/update-firewall-rule
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -56802,12 +56713,11 @@ Reference: https://ibee.ai/docs/api-reference/firewalls/list-firewall-group-atta
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -57178,12 +57088,11 @@ Reference: https://ibee.ai/docs/api-reference/firewalls/attach-firewall-group
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -57675,12 +57584,11 @@ Reference: https://ibee.ai/docs/api-reference/firewalls/detach-firewall-group
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -58129,12 +58037,11 @@ Reference: https://ibee.ai/docs/api-reference/load-balancers/list-load-balancer-
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -58506,12 +58413,11 @@ Reference: https://ibee.ai/docs/api-reference/load-balancers/list-load-balancers
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -58853,7 +58759,7 @@ Who may reach the listeners. `public` accepts everyone; `restricted` applies `ru
       "observed_state": "<observed_state>",
       "conditions": {
         "addresses": [
-          "103.149.10.86"
+          "203.0.113.86"
         ],
         "configuration_ready": true,
         "frontend_ready": true,
@@ -59029,12 +58935,11 @@ Reference: https://ibee.ai/docs/api-reference/load-balancers/create-load-balance
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -59668,12 +59573,11 @@ Reference: https://ibee.ai/docs/api-reference/load-balancers/get-load-balancer
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -60050,7 +59954,7 @@ Who may reach the listeners. `public` accepts everyone; `restricted` applies `ru
   "observed_state": "<observed_state>",
   "conditions": {
     "addresses": [
-      "103.149.10.86"
+      "203.0.113.86"
     ],
     "configuration_ready": true,
     "frontend_ready": true,
@@ -60224,12 +60128,11 @@ Reference: https://ibee.ai/docs/api-reference/load-balancers/update-load-balance
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -60885,12 +60788,11 @@ Reference: https://ibee.ai/docs/api-reference/load-balancers/delete-load-balance
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -61334,12 +61236,11 @@ Reference: https://ibee.ai/docs/api-reference/load-balancers/get-load-balancer-o
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -61712,12 +61613,11 @@ Reference: https://ibee.ai/docs/api-reference/load-balancers/get-load-balancer-m
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -62072,12 +61972,11 @@ Reference: https://ibee.ai/docs/api-reference/load-balancers/get-load-balancer-m
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -62433,12 +62332,11 @@ Reference: https://ibee.ai/docs/api-reference/compute-catalog/list-compute-sites
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -62798,12 +62696,11 @@ Reference: https://ibee.ai/docs/api-reference/compute-catalog/list-compute-plans
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -63255,12 +63152,11 @@ Reference: https://ibee.ai/docs/api-reference/compute-catalog/list-compute-image
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -63672,12 +63568,11 @@ Reference: https://ibee.ai/docs/api-reference/compute-catalog/list-snapshot-stor
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -64084,12 +63979,11 @@ Reference: https://ibee.ai/docs/api-reference/compute-catalog/list-backup-storag
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -64496,12 +64390,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/list-cloud-vms
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -64731,7 +64624,7 @@ Error detail from the product service.
     "os_type": "linux",
     "os_distro": "ubuntu",
     "plan_name": "standard-2x4",
-    "public_ip": "103.149.10.42",
+    "public_ip": "203.0.113.42",
     "private_ip": "10.0.1.15",
     "tags": [
       "<tag>"
@@ -64899,12 +64792,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/create-cloud-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -65493,12 +65385,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/get-cloud-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -65731,7 +65622,7 @@ Error detail from the product service.
   "os_type": "linux",
   "os_distro": "ubuntu",
   "plan_name": "standard-2x4",
-  "public_ip": "103.149.10.42",
+  "public_ip": "203.0.113.42",
   "private_ip": "10.0.1.15",
   "tags": [
     "<tag>"
@@ -65899,12 +65790,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/delete-cloud-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -66418,12 +66308,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/start-cloud-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -66879,12 +66768,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/stop-cloud-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -67340,12 +67228,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/reboot-cloud-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -67798,12 +67685,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/get-cloud-vm-metrics
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -68203,12 +68089,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/update-cloud-vm-access
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -68693,12 +68578,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/precheck-cloud-vm-resize
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -69193,12 +69077,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/resize-cloud-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -69757,12 +69640,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/attach-cloud-vm-volume
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -70282,12 +70164,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/detach-cloud-vm-volume
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -70758,12 +70639,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/list-cloud-vm-events
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -71147,12 +71027,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/get-cloud-vm-metrics-tim
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -71537,12 +71416,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/get-cloud-vm-bandwidth
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -71922,12 +71800,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/list-cloud-vm-snapshots
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -72438,12 +72315,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/create-cloud-vm-snapshot
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -73135,12 +73011,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/restore-cloud-vm-snapsho
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -73647,12 +73522,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/list-all-cloud-vm-snapsh
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -74141,12 +74015,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/get-cloud-vm-snapshot
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -74680,12 +74553,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/delete-cloud-vm-snapshot
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -75094,12 +74966,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/get-cloud-vm-snapshot-re
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -75489,12 +75360,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/get-cloud-vm-backup-poli
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -75913,12 +75783,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/update-cloud-vm-backup-p
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -76435,12 +76304,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/enable-cloud-vm-backups
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -76990,12 +76858,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/disable-cloud-vm-backups
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -77476,12 +77343,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/list-cloud-vm-backup-run
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -78005,12 +77871,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/create-cloud-vm-backup-r
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -78668,12 +78533,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/restore-cloud-vm-backup
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -79165,12 +79029,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/list-all-cloud-vm-backup
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -79675,12 +79538,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/get-cloud-vm-backup-run
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -80227,12 +80089,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/delete-cloud-vm-backup-r
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -80643,12 +80504,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/get-cloud-vm-backup-rest
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -81038,12 +80898,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/get-compute-operation
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -81418,12 +81277,11 @@ Reference: https://ibee.ai/docs/api-reference/cloud-vms/cancel-cloud-vm-backup-r
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -81844,12 +81702,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/list-gpu-vms
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -82080,7 +81937,7 @@ Error detail from the product service.
     "gpu_count": 1,
     "gpu_model": "A100",
     "plan_name": "gpu-a100-1x",
-    "public_ip": "103.149.10.43",
+    "public_ip": "203.0.113.43",
     "private_ip": "10.0.1.20",
     "tags": [
       "<tag>"
@@ -82248,12 +82105,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/create-gpu-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -82852,12 +82708,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/get-gpu-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -83094,7 +82949,7 @@ Error detail from the product service.
   "gpu_count": 1,
   "gpu_model": "A100",
   "plan_name": "gpu-a100-1x",
-  "public_ip": "103.149.10.43",
+  "public_ip": "203.0.113.43",
   "private_ip": "10.0.1.20",
   "tags": [
     "<tag>"
@@ -83262,12 +83117,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/delete-gpu-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -83781,12 +83635,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/start-gpu-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -84242,12 +84095,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/stop-gpu-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -84703,12 +84555,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/reboot-gpu-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -85161,12 +85012,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/get-gpu-vm-metrics
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -85566,12 +85416,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/update-gpu-vm-access
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -86056,12 +85905,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/precheck-gpu-vm-resize
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -86556,12 +86404,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/resize-gpu-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -87120,12 +86967,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/attach-gpu-vm-volume
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -87645,12 +87491,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/detach-gpu-vm-volume
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -88121,12 +87966,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/list-gpu-vm-events
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -88510,12 +88354,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/get-gpu-vm-metrics-timeser
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -88900,12 +88743,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/get-gpu-vm-bandwidth
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -89285,12 +89127,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/list-gpu-vm-snapshots
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -89801,12 +89642,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/create-gpu-vm-snapshot
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -90498,12 +90338,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/restore-gpu-vm-snapshot
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -91010,12 +90849,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/list-all-gpu-vm-snapshots
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -91504,12 +91342,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/get-gpu-vm-snapshot
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -92043,12 +91880,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/delete-gpu-vm-snapshot
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -92457,12 +92293,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/get-gpu-vm-snapshot-restor
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -92852,12 +92687,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/get-gpu-vm-backup-policy
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -93276,12 +93110,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/update-gpu-vm-backup-polic
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -93798,12 +93631,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/enable-gpu-vm-backups
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -94353,12 +94185,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/disable-gpu-vm-backups
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -94839,12 +94670,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/list-gpu-vm-backup-runs
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -95368,12 +95198,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/create-gpu-vm-backup-run
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -96031,12 +95860,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/restore-gpu-vm-backup
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -96528,12 +96356,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/list-all-gpu-vm-backup-run
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -97038,12 +96865,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/get-gpu-vm-backup-run
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -97590,12 +97416,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/delete-gpu-vm-backup-run
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -98006,12 +97831,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/get-gpu-vm-backup-restore
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -98401,12 +98225,11 @@ Reference: https://ibee.ai/docs/api-reference/gpu-vms/cancel-gpu-vm-backup-resto
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -98827,12 +98650,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/list-vpu-vms
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -99057,7 +98879,7 @@ Error detail from the product service.
     "vpu_model": "quadra-t1u",
     "vpu_count": 1,
     "plan_name": "VPU-QUADRA-T1U-X1-SMALL",
-    "public_ip": "103.149.10.43",
+    "public_ip": "203.0.113.43",
     "private_ip": "10.0.1.20",
     "tags": [
       "<tag>"
@@ -99225,12 +99047,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/create-vpu-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -99827,12 +99648,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/get-vpu-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -100070,7 +99890,7 @@ Error detail from the product service.
   "vpu_model": "quadra-t1u",
   "vpu_count": 1,
   "plan_name": "VPU-QUADRA-T1U-X1-SMALL",
-  "public_ip": "103.149.10.43",
+  "public_ip": "203.0.113.43",
   "private_ip": "10.0.1.20",
   "tags": [
     "<tag>"
@@ -100238,12 +100058,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/delete-vpu-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -100757,12 +100576,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/start-vpu-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -101218,12 +101036,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/stop-vpu-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -101679,12 +101496,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/reboot-vpu-vm
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -102137,12 +101953,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/get-vpu-vm-metrics
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -102542,12 +102357,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/update-vpu-vm-access
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -103033,12 +102847,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/attach-vpu-vm-volume
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -103558,12 +103371,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/detach-vpu-vm-volume
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -104034,12 +103846,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/get-vpu-vm-metrics-timeser
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -104424,12 +104235,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/get-vpu-vm-bandwidth
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -104809,12 +104619,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/list-vpu-vm-snapshots
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -105325,12 +105134,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/create-vpu-vm-snapshot
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -106022,12 +105830,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/restore-vpu-vm-snapshot
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -106534,12 +106341,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/list-all-vpu-vm-snapshots
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -107028,12 +106834,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/get-vpu-vm-snapshot
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -107567,12 +107372,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/delete-vpu-vm-snapshot
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -107981,12 +107785,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/get-vpu-vm-snapshot-restor
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -108376,12 +108179,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/get-vpu-vm-backup-policy
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -108800,12 +108602,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/update-vpu-vm-backup-polic
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -109322,12 +109123,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/enable-vpu-vm-backups
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -109877,12 +109677,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/disable-vpu-vm-backups
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -110363,12 +110162,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/list-vpu-vm-backup-runs
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -110892,12 +110690,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/create-vpu-vm-backup-run
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -111555,12 +111352,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/restore-vpu-vm-backup
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -112052,12 +111848,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/list-all-vpu-vm-backup-run
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -112562,12 +112357,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/get-vpu-vm-backup-run
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -113114,12 +112908,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/delete-vpu-vm-backup-run
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -113530,12 +113323,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/get-vpu-vm-backup-restore
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -113925,12 +113717,11 @@ Reference: https://ibee.ai/docs/api-reference/vpu-vms/cancel-vpu-vm-backup-resto
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -114351,12 +114142,11 @@ Reference: https://ibee.ai/docs/api-reference/block-storage/list-block-storage-p
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -114744,12 +114534,11 @@ Reference: https://ibee.ai/docs/api-reference/block-storage/list-block-volumes
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -115188,12 +114977,11 @@ Reference: https://ibee.ai/docs/api-reference/block-storage/create-block-volume
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -115773,12 +115561,11 @@ Reference: https://ibee.ai/docs/api-reference/block-storage/get-block-volume
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -116227,12 +116014,11 @@ Reference: https://ibee.ai/docs/api-reference/block-storage/delete-block-volume
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -116644,12 +116430,11 @@ Reference: https://ibee.ai/docs/api-reference/block-storage/list-block-volume-op
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -117036,12 +116821,11 @@ Reference: https://ibee.ai/docs/api-reference/block-storage/resize-block-volume
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -117607,12 +117391,11 @@ Reference: https://ibee.ai/docs/api-reference/cdn/list-cdn-distributions
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -117988,12 +117771,11 @@ Reference: https://ibee.ai/docs/api-reference/cdn/create-cdn-distribution
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -118478,12 +118260,11 @@ Reference: https://ibee.ai/docs/api-reference/cdn/get-cdn-distribution
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -118868,12 +118649,11 @@ Reference: https://ibee.ai/docs/api-reference/cdn/delete-cdn-distribution
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -119272,12 +119052,11 @@ Reference: https://ibee.ai/docs/api-reference/cdn/update-cdn-distribution
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -119732,12 +119511,11 @@ Reference: https://ibee.ai/docs/api-reference/cdn/get-cdn-distribution-metrics
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -120168,12 +119946,11 @@ Reference: https://ibee.ai/docs/api-reference/cdn/get-cdn-website-config
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -120540,12 +120317,11 @@ Reference: https://ibee.ai/docs/api-reference/cdn/update-cdn-website-config
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -120969,12 +120745,11 @@ Reference: https://ibee.ai/docs/api-reference/cdn/delete-cdn-website-config
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -121372,12 +121147,11 @@ Reference: https://ibee.ai/docs/api-reference/cdn/list-cdn-custom-domains
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -121759,12 +121533,11 @@ Reference: https://ibee.ai/docs/api-reference/cdn/create-cdn-custom-domain
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -122240,12 +122013,11 @@ Reference: https://ibee.ai/docs/api-reference/cdn/get-cdn-custom-domain
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -122615,12 +122387,11 @@ Reference: https://ibee.ai/docs/api-reference/cdn/delete-cdn-custom-domain
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -123019,12 +122790,11 @@ Reference: https://ibee.ai/docs/api-reference/cdn/verify-cdn-custom-domain
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -123410,12 +123180,11 @@ Reference: https://ibee.ai/docs/api-reference/cdn/purge-cdn-cache
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -123861,12 +123630,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/check-container
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -124212,12 +123980,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/list-container-
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -124623,12 +124390,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/create-containe
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -125151,12 +124917,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/get-container-r
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -125554,12 +125319,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/delete-containe
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -126010,12 +125774,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/update-containe
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -126475,12 +126238,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/retry-container
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -126858,12 +126620,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/get-container-r
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -127285,12 +127046,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/upgrade-contain
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -127765,12 +127525,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/list-container-
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -128163,12 +127922,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/create-containe
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -128607,12 +128365,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/rotate-containe
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -129004,12 +128761,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/revoke-containe
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -129384,12 +129140,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/list-container-
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -129796,12 +129551,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/delete-containe
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -130208,12 +129962,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/list-container-
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -130631,12 +130384,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/delete-containe
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -131045,12 +130797,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/scan-container-
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -131425,12 +131176,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/get-container-r
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -131801,12 +131551,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/update-containe
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -132235,12 +131984,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/get-container-r
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -132627,12 +132375,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/list-container-
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -133056,12 +132803,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/list-container-
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -133528,12 +133274,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/get-container-r
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -133975,12 +133720,11 @@ Reference: https://ibee.ai/docs/api-reference/container-registry/get-container-r
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -134429,12 +134173,11 @@ Reference: https://ibee.ai/docs/api-reference/billing/get-billing-wallet
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -134788,12 +134531,11 @@ Reference: https://ibee.ai/docs/api-reference/billing/create-billing-topup
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -135221,12 +134963,11 @@ Reference: https://ibee.ai/docs/api-reference/api-tokens/list
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -135603,12 +135344,11 @@ Reference: https://ibee.ai/docs/api-reference/api-tokens/create
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -136067,12 +135807,11 @@ Reference: https://ibee.ai/docs/api-reference/api-tokens/get
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -136456,12 +136195,11 @@ Reference: https://ibee.ai/docs/api-reference/api-tokens/delete
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -136838,12 +136576,11 @@ Reference: https://ibee.ai/docs/api-reference/api-tokens/list-scopes
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -137191,12 +136928,11 @@ Reference: https://ibee.ai/docs/api-reference/kubernetes/list-kubernetes-plans
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -137561,12 +137297,11 @@ Reference: https://ibee.ai/docs/api-reference/kubernetes/list-kubernetes-cluster
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -138022,12 +137757,11 @@ Reference: https://ibee.ai/docs/api-reference/kubernetes/create-kubernetes-clust
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -138687,12 +138421,11 @@ Reference: https://ibee.ai/docs/api-reference/kubernetes/get-kubernetes-cluster
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -139180,12 +138913,11 @@ Reference: https://ibee.ai/docs/api-reference/kubernetes/delete-kubernetes-clust
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -139818,12 +139550,11 @@ Reference: https://ibee.ai/docs/api-reference/kubernetes/get-kubernetes-cluster-
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -140226,12 +139957,11 @@ Reference: https://ibee.ai/docs/api-reference/kubernetes/get-kubernetes-cluster-
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -140638,12 +140368,11 @@ Reference: https://ibee.ai/docs/api-reference/kubernetes/get-kubernetes-kubeconf
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -141037,12 +140766,11 @@ Reference: https://ibee.ai/docs/api-reference/kubernetes/create-kubernetes-node-
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -141670,12 +141398,11 @@ Reference: https://ibee.ai/docs/api-reference/kubernetes/delete-kubernetes-node-
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -142258,12 +141985,11 @@ Reference: https://ibee.ai/docs/api-reference/kubernetes/update-kubernetes-node-
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -142892,12 +142618,11 @@ Reference: https://ibee.ai/docs/api-reference/kubernetes/get-kubernetes-operatio
 
 ## Authentication
 
-- `Authorization` header (bearer token, required) — IBEE platform API token. Production tokens start with `ibee_prod_key_`; development tokens start with `ibee_dev_key_`. Use a token only with its matching gateway environment.
+- `Authorization` header (bearer token, required) — IBEE platform API token. Tokens start with `ibee_prod_key_`.
 
 ## Servers
 
 - `https://api.ibee.ai/v1` (Production, default)
-- `https://api.ibee.co.in/v1` (Development)
 
 ## Request
 
@@ -143291,7 +143016,7 @@ There are no breaking changes. Change `version` to `"~> 0.15.0"` and run `terraf
 
 The SDKs add `client.api_tokens` (`ibee.apiTokens` in TypeScript), the CLI `ibee api-tokens`, and Terraform the `ibee_api_token` resource and `ibee_api_token_scopes` data source. See [API, CLI and Terraform](/docs/tools/api-tokens/api).
 
-These operations reached the development API first and production (`api.ibee.ai`) on 6 December 2026. The active reference has 271 operations.
+These operations reached the API (`api.ibee.ai`) on 6 December 2026. The active reference has 271 operations.
 
 ## December 3, 2026 (0.16.0)
 
@@ -143605,7 +143330,7 @@ last_updated: 2026-12-04
 
 The SDKs add `client.api_tokens` (`ibee.apiTokens` in TypeScript), the CLI `ibee api-tokens`, and Terraform the `ibee_api_token` resource and `ibee_api_token_scopes` data source. See [API, CLI and Terraform](/docs/tools/api-tokens/api).
 
-These operations reached the development API first and production (`api.ibee.ai`) on 6 December 2026. The active reference has 271 operations.
+These operations reached the API (`api.ibee.ai`) on 6 December 2026. The active reference has 271 operations.
 
 
 ---

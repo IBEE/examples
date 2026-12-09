@@ -1,7 +1,7 @@
 // Create a Block Storage volume, attach it to a Cloud VM, detach it, and delete it.
 import { Ibee } from "ibee-sdk";
 
-const ibee = new Ibee(); // reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+const ibee = new Ibee(); // reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 const vm_id = process.env.IBEE_VM_ID!;
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 
 from ibee import Ibee
 
-client = Ibee()  # reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+client = Ibee()  # reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 tokens = client.api_tokens
 
 # A new token gets at most the calling token's scopes, workspaces and expiry.

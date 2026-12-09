@@ -1,7 +1,7 @@
 // Create a VPC and a subnet, attach a VM, then remove all three.
 import { Ibee } from "ibee-sdk";
 
-const ibee = new Ibee(); // reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+const ibee = new Ibee(); // reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 const net = ibee.vpcs;
 const vm_id = process.env.IBEE_VM_ID!;
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));

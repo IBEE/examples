@@ -2,7 +2,7 @@
 # The same calls with curl: a bearer token and a workspace_id query parameter.
 set -euo pipefail
 
-API="${IBEE_API_URL:-https://api.ibee.ai/v1}"   # https://api.ibee.co.in/v1 for development
+API="${IBEE_API_URL:-https://api.ibee.ai/v1}"
 auth=(-H "Authorization: Bearer $IBEE_TOKEN")
 ws="workspace_id=$IBEE_WORKSPACE_ID"
 

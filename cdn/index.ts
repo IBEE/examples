@@ -1,7 +1,7 @@
 // Put the CDN in front of a public bucket, purge a path, and delete the distribution.
 import { Ibee } from "ibee-sdk";
 
-const ibee = new Ibee(); // reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+const ibee = new Ibee(); // reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 
 const distribution = await ibee.cdn.createCdnDistribution({
   name: "example-site",

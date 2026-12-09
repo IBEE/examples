@@ -4,7 +4,7 @@ import os
 
 from ibee import Ibee
 
-client = Ibee()  # reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+client = Ibee()  # reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 ips = client.reserved_ips
 
 ip = ips.reserve_ip(site_id=os.environ["IBEE_SITE_ID"], label="example-web")

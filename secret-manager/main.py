@@ -9,7 +9,7 @@ import time
 
 from ibee import Ibee, NotFoundError
 
-client = Ibee()  # reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+client = Ibee()  # reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 sm = client.secret_manager
 PATH = "apps/example/db"
 

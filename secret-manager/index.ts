@@ -3,7 +3,7 @@
 // the workspace's Vault address with bao or vault (see README.md).
 import { Ibee, NotFoundError } from "ibee-sdk";
 
-const ibee = new Ibee(); // reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+const ibee = new Ibee(); // reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 const sm = ibee.secretManager;
 const secret_path = "apps/example/db";
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));

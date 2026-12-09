@@ -2,7 +2,7 @@
 
 from ibee import Ibee
 
-client = Ibee()  # reads IBEE_TOKEN, IBEE_WORKSPACE_ID and IBEE_ENV
+client = Ibee()  # reads IBEE_TOKEN and IBEE_WORKSPACE_ID
 
 print("Sites")
 for site in client.compute_catalog.list_compute_sites().sites:
