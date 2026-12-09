@@ -20800,7 +20800,7 @@ The `error` field carries the code. See [Errors](/docs/api-reference/introductio
 title: Rate limits
 url: https://ibee.ai/docs/api-reference/rate-limits
 description: What limits the IBEE API applies today, how to handle 429 and 503 answers safely, and the retry settings the SDKs, CLI and Terraform use (in seconds).
-last_updated: 2026-12-08
+last_updated: 2026-12-09
 ---
 
 # Rate limits
@@ -20900,10 +20900,10 @@ The SDKs, the CLI and the Terraform provider retry for you. Their defaults:
 
 | Tool                             | Retries | Retried answers                                                                 | Wait between tries                        | Longest wait | Timeout per request            |
 | -------------------------------- | ------- | ------------------------------------------------------------------------------- | ----------------------------------------- | ------------ | ------------------------------ |
-| Python SDK 0.14.0                | 2       | Reads: `429`, `502`, `503`, `504`. Writes with an idempotency key: `429`, `503` | `Retry-After`, or 1 second doubling, ±10% | 60 seconds   | 60 seconds                     |
-| CLI 0.14.0 (uses the Python SDK) | 2       | Same as the Python SDK                                                          | Same as the Python SDK                    | 60 seconds   | 30 seconds                     |
-| TypeScript SDK 0.14.0            | 2       | Reads and writes with an idempotency key: `429`, `502`, `503`, `504`            | `Retry-After`, or 1 second doubling, ±10% | 30 seconds   | 60 seconds                     |
-| Terraform provider 0.16.0        | 3       | Reads: `429`, `502`, `503`, `504`. Writes are never retried                     | `Retry-After`, or 250 ms doubling         | 30 seconds   | 90 seconds (`request_timeout`) |
+| Python SDK 0.15.0                | 2       | Reads: `429`, `502`, `503`, `504`. Writes with an idempotency key: `429`, `503` | `Retry-After`, or 1 second doubling, ±10% | 60 seconds   | 60 seconds                     |
+| CLI 0.15.0 (uses the Python SDK) | 2       | Same as the Python SDK                                                          | Same as the Python SDK                    | 60 seconds   | 30 seconds                     |
+| TypeScript SDK 0.15.0            | 2       | Reads and writes with an idempotency key: `429`, `502`, `503`, `504`            | `Retry-After`, or 1 second doubling, ±10% | 30 seconds   | 60 seconds                     |
+| Terraform provider 0.17.0        | 3       | Reads: `429`, `502`, `503`, `504`. Writes are never retried                     | `Retry-After`, or 250 ms doubling         | 30 seconds   | 90 seconds (`request_timeout`) |
 
 The Python SDK, the CLI and the Terraform provider never retry an answer that carries a billing or admission code. The TypeScript SDK doesn't check for those codes, so it can retry a `503` such as `billing_admission_unavailable` on a write with an idempotency key. No tool retries a VM create. No tool retries issuing a Secret Manager app credential's secret ID either, because each call replaces the previous secret ID. Set `max_retries` (Python) or `maxRetries` (TypeScript) to change the number of retries; `0` turns retries off.
 
@@ -21307,15 +21307,15 @@ The SDKs and the CLI return the one page the API sends; they don't read further 
 ---
 title: SDKs
 url: https://ibee.ai/docs/api-reference/sdk-overview
-description: Install the IBEE Python and TypeScript SDKs (0.14.0), make a first call, create a VM, and handle errors and retries.
+description: Install the IBEE Python and TypeScript SDKs (0.15.0), make a first call, create a VM, and handle errors and retries.
 last_updated: 2026-12-09
 ---
 
 # SDKs
 
-> Install the IBEE Python and TypeScript SDKs (0.14.0), make a first call, create a VM, and handle errors and retries.
+> Install the IBEE Python and TypeScript SDKs (0.15.0), make a first call, create a VM, and handle errors and retries.
 
-An **SDK** (software development kit) is a library that lets your program call the IBEE API with ordinary functions instead of building HTTP requests by hand. IBEE publishes two: `ibee` for Python and `ibee-sdk` for TypeScript and JavaScript. Both are at version **0.14.0**, generated from API contract 0.20.0. They cover every operation in this reference: 283 operations, none paused.
+An **SDK** (software development kit) is a library that lets your program call the IBEE API with ordinary functions instead of building HTTP requests by hand. IBEE publishes two: `ibee` for Python and `ibee-sdk` for TypeScript and JavaScript. Both are at version **0.15.0**, generated from API contract 0.20.1. They cover every operation in this reference: 283 operations, none paused.
 
 ## When to use an SDK
 
@@ -21557,6 +21557,16 @@ Each status the contract declares also has its own class, such as `PaymentRequir
 * VM creates are never retried. Issuing a Secret Manager secret ID is never retried either, because each call replaces the previous secret ID. Python never retries an answer that carries a billing or admission code. TypeScript doesn't check for those codes, so it can retry a `503` such as `billing_admission_unavailable` on a write with an idempotency key.
 * At most 2 retries by default. The wait is `Retry-After` when the server sends it, otherwise 1 second doubling each time with some jitter, up to 60 seconds (Python) or 30 seconds (TypeScript). `0` retries turns them off.
 
+## Upgrading from 0.14
+
+0.15.0 follows contract 0.20.1. Upgrade with `pip install --upgrade ibee` or `npm install ibee-sdk@latest` (`^0.14.0` in a `package.json` stays on 0.14). No method was removed or renamed.
+
+Changes that can break code:
+
+* `IbeeEnvironment` has one member, `PRODUCTION` (`Production` in TypeScript), and `IBEE_ENV` accepts only `prod` or `production`. To call another endpoint, pass `base_url` (`baseUrl`) or set `IBEE_BASE_URL` (`IBEE_API_URL` in TypeScript).
+
+Also new: in `update_kubernetes_cluster_access`, `owner_user_id` can be `null`, which leaves the cluster without an owner for organization admins to manage.
+
 ## Upgrading from 0.13
 
 0.14.0 follows contract 0.20.0. Upgrade with `pip install --upgrade ibee` or `npm install ibee-sdk@latest` (`^0.13.0` in a `package.json` stays on 0.13). No method was removed or renamed.
@@ -21666,13 +21676,13 @@ The full lists are in the [Python CHANGELOG](https://github.com/IBEE/ibee-python
 ---
 title: CLI
 url: https://ibee.ai/docs/api-reference/cli
-description: Install the IBEE CLI (ibee 0.14.0), sign it in with an API token, run your first commands, follow VM operations, and read its errors and exit codes.
+description: Install the IBEE CLI (ibee 0.15.0), sign it in with an API token, run your first commands, follow VM operations, and read its errors and exit codes.
 last_updated: 2026-12-09
 ---
 
 # CLI
 
-> Install the IBEE CLI (ibee 0.14.0), sign it in with an API token, run your first commands, follow VM operations, and read its errors and exit codes.
+> Install the IBEE CLI (ibee 0.15.0), sign it in with an API token, run your first commands, follow VM operations, and read its errors and exit codes.
 
 The IBEE CLI is a command-line program, `ibee`, that manages your IBEE resources from a terminal: cloud, GPU and VPU VMs, Kubernetes clusters, networks, storage, CDN, secrets, container registries and API tokens. It has one command per API operation (API contract 0.20.0, 283 operations, none paused); each command makes that one call and prints the server's answer. It is built on the [Python SDK](/docs/api-reference/sdk-overview), and the current version is **0.14.0**.
 
@@ -21714,7 +21724,7 @@ This installs the `ibee` command and the `ibee` Python SDK it uses.
 ibee --version
 ```
 
-It prints `ibee-cli 0.14.0`. If it shows `0.13`, see [Upgrading from 0.13](#upgrading-from-013). If it shows `0.11` or older, upgrade to get the `kubernetes`, `vpus` and `api-tokens` commands (see [Upgrading from 0.11](#upgrading-from-011)). If it shows `0.8`, upgrade: the `secrets` and `load-balancers` commands changed (see [Upgrading from 0.8](#upgrading-from-08)). If it shows `0.5`, the commands on this page don't work at all (see [Upgrading from 0.5](#upgrading-from-05)).
+It prints `ibee-cli 0.15.0`. If it shows `0.14`, see [Upgrading from 0.14](#upgrading-from-014); if `0.13`, see [Upgrading from 0.13](#upgrading-from-013). If it shows `0.11` or older, upgrade to get the `kubernetes`, `vpus` and `api-tokens` commands (see [Upgrading from 0.11](#upgrading-from-011)). If it shows `0.8`, upgrade: the `secrets` and `load-balancers` commands changed (see [Upgrading from 0.8](#upgrading-from-08)). If it shows `0.5`, the commands on this page don't work at all (see [Upgrading from 0.5](#upgrading-from-05)).
 
 ### Set your token and workspace
 
@@ -21873,6 +21883,10 @@ Reads are retried on `429`, `502`, `503` and `504`. Writes are retried only on `
 
 An idempotency key is a unique string that lets the API recognise a repeated request (see [Idempotency](/docs/api-reference/introduction#idempotency)). Write commands that take `--idempotency-key KEY` send it unchanged; without one, a random key is sent. After a retryable failure the CLI prints the key, so you can repeat the command without doing the write twice.
 
+## Upgrading from 0.14
+
+0.15.0 follows contract 0.20.1. Run `pip install --upgrade ibee-cli`, which also installs the 0.15 Python SDK. The `--dev` option is gone: to call another endpoint, pass `--base-url` or set `IBEE_BASE_URL`. No command was removed or renamed.
+
 ## Upgrading from 0.13
 
 0.14.0 follows contract 0.20.0. Run `pip install --upgrade ibee-cli`, which also installs the 0.14 Python SDK. No command was removed or renamed.
@@ -21956,15 +21970,15 @@ See the [CLI CHANGELOG](https://github.com/IBEE/ibee-cli/blob/main/CHANGELOG.md)
 ---
 title: Terraform
 url: https://ibee.ai/docs/api-reference/terraform
-description: Install the IBEE Terraform provider (ibee/ibee 0.16.0), connect it to a workspace, create and destroy a VPC, and read its timeouts, retries and errors.
+description: Install the IBEE Terraform provider (ibee/ibee 0.17.0), connect it to a workspace, create and destroy a VPC, and read its timeouts, retries and errors.
 last_updated: 2026-12-09
 ---
 
 # Terraform
 
-> Install the IBEE Terraform provider (ibee/ibee 0.16.0), connect it to a workspace, create and destroy a VPC, and read its timeouts, retries and errors.
+> Install the IBEE Terraform provider (ibee/ibee 0.17.0), connect it to a workspace, create and destroy a VPC, and read its timeouts, retries and errors.
 
-Terraform is a tool that creates, changes and deletes infrastructure from configuration files. You write what you want in `.tf` files, Terraform shows you a **plan** of the changes, and nothing happens until you **apply** it. The IBEE provider, `ibee/ibee` version **0.16.0** on the [Terraform Registry](https://registry.terraform.io/providers/ibee/ibee/latest), teaches Terraform to manage IBEE compute (cloud, GPU and VPU VMs), networking, storage, Secret Manager, CDN, Container Registry, Managed Kubernetes and API tokens. It is built on API contract 0.20.0.
+Terraform is a tool that creates, changes and deletes infrastructure from configuration files. You write what you want in `.tf` files, Terraform shows you a **plan** of the changes, and nothing happens until you **apply** it. The IBEE provider, `ibee/ibee` version **0.17.0** on the [Terraform Registry](https://registry.terraform.io/providers/ibee/ibee/latest), teaches Terraform to manage IBEE compute (cloud, GPU and VPU VMs), networking, storage, Secret Manager, CDN, Container Registry, Managed Kubernetes and API tokens. It is built on API contract 0.20.0.
 
 ## When to use Terraform
 
@@ -22011,7 +22025,7 @@ terraform {
   required_providers {
     ibee = {
       source  = "ibee/ibee"
-      version = "~> 0.16.0"
+      version = "~> 0.17.0"
     }
   }
 }
@@ -22115,6 +22129,8 @@ The provider calls the API and relays its answer. A failed request shows the HTT
    ```
 3. Run `terraform init -upgrade`. The next `terraform plan` shows no changes.
 
+**From 0.16 to 0.17:** change `version` to `"~> 0.17.0"` and run `terraform init -upgrade`. `IBEE_ENV` accepts only `prod` or `production`; to use another endpoint, set `endpoint`, `IBEE_ENDPOINT` or `IBEE_BASE_URL`. Nothing else changed.
+
 **From 0.15 to 0.16:** change `version` to `"~> 0.16.0"` and run `terraform init -upgrade`. One breaking change: `ibee_sites` no longer has `sites[*].available` (the API never sent it, so it was always null); remove any filter on it. Sites now have `location`, `region_id`, `country_id` and `timezone`. 0.16.0 adds the Kubernetes HA upgrade, Optimize, registries, `ibee_kubernetes_cluster_access` and `ibee_kubernetes_kubeconfigs`.
 
 **From 0.12 to 0.15** has no breaking changes; change `version` to `"~> 0.15.0"` and run `terraform init -upgrade`. 0.13.0 adds Managed Kubernetes, 0.14.0 adds API tokens, and 0.15.0 adds VPU VMs.
@@ -22212,7 +22228,7 @@ The [IBEE examples repository](https://github.com/IBEE/examples) is a set of sho
 2. Every example reads your token and workspace from `IBEE_TOKEN` and `IBEE_WORKSPACE_ID`.
 3. **getting-started** creates nothing: it checks your token and prints the site, plan and image IDs that the other examples need.
 4. The other examples create what they need and delete it at the end. VM examples check each operation every few seconds until it has finished (`get_compute_operation` in the SDKs, `ibee ops get` in the CLI versions).
-5. The examples use the 0.14.0 SDKs and CLI and Terraform provider 0.16.0, the versions the [SDK](/docs/api-reference/sdk-overview), [CLI](/docs/api-reference/cli) and [Terraform](/docs/api-reference/terraform) pages describe. `requirements.txt`, `package.json` and each `main.tf` pin them.
+5. The examples use the 0.15.0 SDKs and CLI and Terraform provider 0.17.0, the versions the [SDK](/docs/api-reference/sdk-overview), [CLI](/docs/api-reference/cli) and [Terraform](/docs/api-reference/terraform) pages describe. `requirements.txt`, `package.json` and each `main.tf` pin them.
 
 ## Before you begin
 
@@ -22351,11 +22367,11 @@ A load-balanced web app, a private network, a static site on the CDN, and a priv
 
 | Interface      | Install                                 | Version the examples use               | Reference                                        |
 | -------------- | --------------------------------------- | -------------------------------------- | ------------------------------------------------ |
-| Python SDK     | `pip install ibee`                      | 0.14.x                                 | [SDKs](/docs/api-reference/sdk-overview)         |
-| TypeScript SDK | `npm install ibee-sdk`                  | 0.14.x                                 | [SDKs](/docs/api-reference/sdk-overview)         |
-| CLI            | `pip install ibee-cli`                  | 0.14.x                                 | [CLI](/docs/api-reference/cli)                   |
+| Python SDK     | `pip install ibee`                      | 0.15.x                                 | [SDKs](/docs/api-reference/sdk-overview)         |
+| TypeScript SDK | `npm install ibee-sdk`                  | 0.15.x                                 | [SDKs](/docs/api-reference/sdk-overview)         |
+| CLI            | `pip install ibee-cli`                  | 0.15.x                                 | [CLI](/docs/api-reference/cli)                   |
 | HTTP           | `curl` and `jq`                         | —                                      | [API overview](/docs/api-reference/introduction) |
-| Terraform      | `ibee/ibee` from the Terraform Registry | 0.16.x (`~> 0.16.0` in each `main.tf`) | [Terraform](/docs/api-reference/terraform)       |
+| Terraform      | `ibee/ibee` from the Terraform Registry | 0.17.x (`~> 0.17.0` in each `main.tf`) | [Terraform](/docs/api-reference/terraform)       |
 
 Virtual IPs, Bare Metal Servers, SSH keys, ISOs and Email Service are managed in the portal and have no public API yet, so they have no examples.
 
