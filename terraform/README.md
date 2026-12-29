@@ -28,8 +28,7 @@ terraform destroy -var site_id=... -var plan_id=... -var template_id=...
 - `billing_interval` is `HOURLY` (the default) or `MONTHLY`, a one-month commitment. Changing it replaces the VM.
 - `delete_public_ip_action = "release"` gives up a VM's automatic public IP when it is destroyed; the API refuses the destroy without it. Use `"reserve"` to keep the address as a Reserved IP.
 - Buckets must be empty before they can be destroyed.
-- The generated S3 secret key and the app login's secret ID are stored in Terraform state; use an encrypted state backend.
-- Terraform never reads or writes Secret Manager values. `storage-and-secrets` creates the secret's entry; put the S3 key into it with `bao kv put` as its last comment shows, or in the portal.
+- The generated S3 secret key is stored in Terraform state; use an encrypted state backend.
 - `ibee_secret_manager` turns Secret Manager on for the workspace, permanently. If it is already on, import it first: `terraform import ibee_secret_manager.this "$IBEE_WORKSPACE_ID"`.
 - The load balancer's region comes from the `ibee_load_balancer_regions` data source. Its targets are the VMs, by ID; use `{ kind = "ip", address = "10.0.0.10", port = 80 }` for a private address. Each load balancer node is billed per hour.
 
