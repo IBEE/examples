@@ -2,7 +2,7 @@
  "openapi": "3.1.0",
  "info": {
   "title": "IBEE Solutions API",
-  "version": "0.20.1",
+  "version": "0.21.0",
   "description": "Public API reference for IBEE Solutions.\n\nAuthenticate with a platform API token and pass a `workspace_id` query\nparameter to scope requests to a specific workspace.\n"
  },
  "servers": [
@@ -25340,6 +25340,11 @@
       "type": "string",
       "example": "tmpl_ubuntu_2204",
       "description": "OS template or image ID returned by the compute catalog."
+     },
+     "user_data": {
+      "type": "string",
+      "writeOnly": true,
+      "description": "Optional UTF-8 startup script for a new Cloud VM created from a Linux template. Start the script with `#!/bin/sh` or `#!/bin/bash` and send at most 64 KiB (65,536 UTF-8 bytes). Cloud-init runs the script as root in the guest once on first boot. Use a secret store for long-lived credentials because the guest can retain a copy of the script."
      },
      "cpu": {
       "type": "integer",
